@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784027600000,
+  "status": "frozen_before_repeat_confirmation_cohort_materialization_or_exact_replay",
+  "researchOnly": true,
+  "promotionEligible": false,
+  "safetyBoundary": "Read-only public state and isolated historical forks only. No wallet connections, private keys, live signing, order construction, transaction broadcasting, automated trading, or live execution.",
+  "developmentPeriod": {
+    "firstObservationBlock": 6790902,
+    "lastObservationBlock": 7007392,
+    "priorCohortEmbargoBlocks": 500,
+    "quarantine": "all V1 and V2 selected and control tokens; V3-period tokens are permitted because this is development-only"
+  },
+  "signal": {
+    "observationCadenceBlocks": 10,
+    "trailingFeatureWindowBlocks": 600,
+    "confirmationWindowBlocks": 50,
+    "requiredConfirmations": 5,
+    "candidate": "globally top frozen-public-ranker token after deterministic route deduplication",
+    "gate": {
+      "poolAgeBlocksMinimum": 102,
+      "recencyBlocksMaximum": 3,
+      "priorSwapsMinimum": 10,
+      "distinctPriorRecipientsMinimum": 9,
+      "buyShareBpsMinimum": 6703
+    },
+    "confirmationDefinition": "candidate is global rank one and passes every gate at the observation; five qualifying observations including the current observation must occur in the inclusive trailing 50-block window",
+    "entryTiming": "the fifth confirmation observation block, using state only through the previous block",
+    "tokenReuse": "forbidden after first emitted selected or control use",
+    "rankFallthrough": "forbidden for selected candidates"
+  },
+  "control": {
+    "definition": "highest frozen-model-ranked contemporaneous unused token that fails at least one established-attention gate",
+    "replacementWhenUnavailable": "abstain_without_replacement"
+  },
+  "executionReplay": {
+    "fixedQuoteNotionalRaw": "14000000000000000",
+    "quoteAsset": "canonical_WETH",
+    "entryForkBlock": "confirmation_observation_block",
+    "exitForkBlock": "entry_block_plus_150",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair"
+  },
+  "developmentEvaluation": {
+    "chronology": "report the earliest and latest halves separately as well as pooled results",
+    "metrics": [
+      "selected_after_gas_mean",
+      "selected_after_gas_median",
+      "selected_leave_best_five_out_mean",
+      "selected_cluster_bootstrap_95",
+      "selected_minus_control_after_gas_mean",
+      "selected_minus_control_cluster_bootstrap_95"
+    ],
+    "interpretation": "hypothesis development only; no result from this period may establish production profitability or authorize prospective promotion",
+    "nextStepIfRobust": "freeze the unchanged mechanism on later disjoint tokens before querying later exact returns"
+  }
+}

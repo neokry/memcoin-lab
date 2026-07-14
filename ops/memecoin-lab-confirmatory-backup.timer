@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Robinhood memecoin confirmatory database backup
+
+[Timer]
+OnCalendar=*-*-* 03:00:00 UTC
+Persistent=true
+RandomizedDelaySec=10min
+Unit=memecoin-lab-confirmatory-backup.service
+
+[Install]
+WantedBy=timers.target

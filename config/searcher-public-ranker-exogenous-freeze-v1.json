@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784013072506,
+  "status": "frozen_before_exact_entry_exit_or_return_replay",
+  "researchOnly": true,
+  "safetyBoundary": "read_only_no_wallet_keys_orders_signatures_broadcasts_or_trades",
+  "artifacts": {
+    "preregistration": {
+      "path": "config/searcher-public-ranker-evaluation-v1.json",
+      "sha256": "cce199373c4bea7b56a6e44f933f4620e2ed063332e5667e6028fe8df9e76264"
+    },
+    "developmentChoiceSetReport": {
+      "path": "data/research/searcher-full-choice-sets-5eb1-development-v1-report.json",
+      "sha256": "c98a4d7467bb6d50b46b17669687a74aa424fb68c543f1cb6ca64bc9484f81ac",
+      "sqliteSha256": "4094a8803fa42cb6763c26ee33920e5ba8e30ec3b2d70321380208b021f9d901"
+    },
+    "frozenModel": {
+      "path": "data/research/searcher-public-ranker-5eb1-development-v1.json",
+      "sha256": "3360f9046e3256776f8bbac0dc0890b56788c0bbf9668e3695e97524a5a7c5f7"
+    },
+    "exogenousEpochReport": {
+      "path": "data/research/searcher-exogenous-epochs-v1-report.json",
+      "sha256": "0e21cf563bda3c0b2efe8d4d7283306630a2a91c302b275cd6563553658cf1d4",
+      "sqliteSha256": "f5d5f95e092a06b7b16feba1f225f63b43a20d45c6b8093ddb9147474fc87451"
+    },
+    "baseReplayManifest": {
+      "path": "data/research/searcher-public-ranker-exogenous-replay-v1.json",
+      "sha256": "edb83a9a1cc26da6ba3635bf8715202d44627e7e7e1df0f40d344c53f798d412"
+    },
+    "selectionReport": {
+      "path": "data/research/searcher-public-ranker-exogenous-selection-v1-report.json",
+      "sha256": "7bc744502b70348304c75ffa75174eb3ed3e7a8e2740fdd96892c49e59dfc551"
+    }
+  },
+  "implementation": {
+    "trainerSha256": "35e6824b045ef9d81def8a9023c7fc64a5ddb9066fc04705894b3d58dbb6274d",
+    "exogenousEpochBuilderSha256": "8c562c49a05b0b5e336505cd2c3bcd407746b4a3b2ee3add66049e92847a4caf",
+    "caseSelectorSha256": "248f24bf8583fabb0a50795f2f3cb6869d18526791133db3718266f1e14ca5b3"
+  },
+  "cohort": {
+    "pairs": 200,
+    "cases": 400,
+    "firstDecisionBlock": 6249292,
+    "lastDecisionBlock": 6270392,
+    "selectedRole": "highest_available_frozen_model_score",
+    "controlRole": "next_highest_available_frozen_model_score",
+    "tokenReuse": "permanently_excluded_after_first_selected_or_control_use"
+  },
+  "executionReplay": {
+    "fixedNotionalUsdE8": "2500000000",
+    "entryBlock": "decision_block_minus_1",
+    "exitBlock": "decision_block_plus_100",
+    "historicalBaseFeeMultiplier": 2,
+    "maximumHistoricalUsdPriceAgeSeconds": 21600,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_pair_with_reason"
+  },
+  "rule": "Any artifact hash mismatch or cohort membership change invalidates this freeze. No return-informed replacement or retuning is permitted on this window."
+}

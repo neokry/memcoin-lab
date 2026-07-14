@@ -1,0 +1,24 @@
+[Unit]
+Description=Robinhood Chain historical ETH/USD round index
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/mnt/t7/Code/robinhood-memecoin-lab
+ExecStart=/usr/local/bin/node dist/src/pricing/main.js
+Environment=PRICING_DB_PATH=data/research/pricing.sqlite
+Environment=PRICING_CHUNK_SIZE=50000
+Environment=PRICING_CONFIRMATION_BLOCKS=20
+Environment=PRICING_RETRY_ATTEMPTS=5
+Environment=PRICING_RETRY_BASE_DELAY_MS=500
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/mnt/t7/Code/robinhood-memecoin-lab/data
+
+[Install]
+WantedBy=default.target

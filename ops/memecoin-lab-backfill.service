@@ -1,0 +1,26 @@
+[Unit]
+Description=Robinhood Chain historical lifecycle backfill
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/t7/Code/robinhood-memecoin-lab
+ExecStart=/usr/bin/node dist/src/history/backfill.js
+Environment=BACKFILL_OUTPUT_DIR=data/history/full
+Environment=BACKFILL_FACTORY_CHUNK=250000
+Environment=BACKFILL_ACTIVITY_CHUNK=5000
+Environment=BACKFILL_FOLLOWUP_BLOCKS=300000
+Environment=BACKFILL_REQUESTS_PER_SECOND=1
+Restart=on-failure
+RestartSec=30
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/mnt/t7/Code/robinhood-memecoin-lab/data
+
+[Install]
+WantedBy=default.target

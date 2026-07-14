@@ -1,0 +1,24 @@
+[Unit]
+Description=Robinhood Chain conservative block-time index
+After=network-online.target memecoin-lab-backfill.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/mnt/t7/Code/robinhood-memecoin-lab
+ExecStart=/usr/local/bin/node dist/src/research/block-times.js
+Environment=BLOCK_TIME_DB_PATH=data/research/block-times.sqlite
+Environment=BLOCK_TIME_PROGRESS_PATH=data/research/block-times-progress.json
+Environment=BLOCK_TIME_STEP=25
+Environment=BLOCK_TIME_REQUESTS_PER_SECOND=3
+RemainAfterExit=yes
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/mnt/t7/Code/robinhood-memecoin-lab/data
+
+[Install]
+WantedBy=default.target

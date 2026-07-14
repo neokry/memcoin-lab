@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784029326336,
+  "status": "frozen_before_any_repeat_confirmation_b150_exit_or_strategy_return_query",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "parentCorrection": {
+    "path": "config/searcher-repeat-confirmation-exact-development-v1.1.json",
+    "sha256": "540ffd82a6bd4d379c108d3d2fe524fad8d8813488eda43625e483b13e65c032"
+  },
+  "exitManifest": {
+    "path": "data/oracle/searcher-repeat-confirmation-development-v1-exits.json",
+    "sha256": "72e764b2e4b03d46ab8f1487c96ef954b69109694796752dc56210ed341c98c6",
+    "generatedAt": 1784028773825,
+    "caseCount": 62,
+    "wholePairCount": 31,
+    "horizon": "b150",
+    "delayBlocks": 150
+  },
+  "execution": {
+    "runnerPath": "src/oracle/run-exits.ts",
+    "runnerSha256": "88c2f2455596725bcf987609578e04ced89e4fe98564c0a73c99cd32f18c76ac",
+    "tokenAmount": "exact corresponding entry replay tokenReceivedRaw",
+    "failureAccounting": "market or execution failure is total loss plus attempted gas; setup or measurement failure excludes the whole matched pair pending input-identical retry",
+    "retryPolicy": "retry setup_failed only without changing any case input"
+  },
+  "outcomeBoundaryAtFreeze": {
+    "b150ExitStateQueried": false,
+    "b150StrategyReturnsComputed": false,
+    "laterDisjointPeriodQueried": false
+  }
+}

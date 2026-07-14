@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-07-14T14:12:07Z",
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "testReadStatusAtFreeze": "unread",
+  "targetAddress": "0x5eb1f5fac5de83e11437ef1ae49baf5586e8421e",
+  "expectedEpisodeCount": 7312,
+  "edgeReport": {
+    "path": "data/research/searcher-edge-analysis.json",
+    "sha256": "e7afd4b1f94a9e3ccaae45ae95cfdf9ee19b394a73ccdbf2c59b9d2087687de9"
+  },
+  "executionReport": {
+    "path": "data/research/searcher-execution-mechanisms-v1.json",
+    "sha256": "f4a2f8a6ce447a603373f209de91f60ff0180756c1be4c82025548945f8d7622"
+  },
+  "analyzerSource": {
+    "path": "src/research/analyze-searcher-preentry-abstention.ts",
+    "sha256": "2a9a9a433af8aa4171216300cd84fa4d885f900529e4e07e9112b61005090862"
+  },
+  "targetLabel": "profitable episode with nonmechanical averaging-up continuation",
+  "features": [
+    "logPoolAge",
+    "logPriorSwaps",
+    "buyShare",
+    "logRecipients",
+    "logSameBlockPriorSwaps"
+  ],
+  "modelSpecification": "train-AUC-directed weighted standardized public-feature score; validation selects a top-score fraction",
+  "candidateFractions": [
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "embargoBlocks": 500,
+  "bootstrapIterations": 10000,
+  "bootstrapSeed": "searcher-preentry-abstention-token-bootstrap-v1",
+  "actorFreeControlValidationGate": {
+    "validationPrecisionLiftBpsExclusiveMinimum": 0,
+    "validationClusterBootstrap95LowerBpsExclusiveMinimum": 0,
+    "testScoreAucMinimum": 0.55,
+    "testSelectedEpisodesMinimum": 100,
+    "testTargetHitsMinimum": 20,
+    "testPrecisionLiftBpsMinimum": 500,
+    "testClusterBootstrap95LowerBpsExclusiveMinimum": 0,
+    "requirePositiveTestSelectedCapitalMedianLeaveBestFiveAndChronologicalHalves": true
+  },
+  "interpretation": "A pass only authorizes construction of an actor-free contemporaneous skipped-pool control rule and exact fixed-notional replay. It does not establish tradable profitability."
+}

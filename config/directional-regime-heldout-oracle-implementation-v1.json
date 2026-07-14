@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784048359705,
+  "status": "frozen_before_heldout_oracle_manifest_build",
+  "policyPath": "config/directional-regime-heldout-exact-policy-v1.json",
+  "policySha256": "f0fafc110350d3fc8b0ee65adda4ef791a4a041996a91e8c699e5c627f05394d",
+  "builderSourcePath": "src/research/build-directional-regime-heldout-oracle-cases.ts",
+  "builderSourceSha256": "751f34d8c2194196321110594a7bf93a8204cd06699dca357038b5a858d7ab1e",
+  "heldoutPricingReadBeforeFreeze": false,
+  "heldoutEntryOrExitResultReadBeforeFreeze": false,
+  "syntheticTestsPassed": 4
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784028872419,
+  "status": "frozen_before_any_repeat_confirmation_exact_entry_exit_or_return_query",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "safetyBoundary": "Read-only public state and isolated historical forks only. No wallet connections, private keys, live signing, order construction, transaction broadcasting, automated trading, or live execution.",
+  "hypothesis": "Persistent public leader confirmation may isolate the attention and inventory-building phase observed in successful searcher episodes without using an actor identity or actor transaction as a signal.",
+  "cohort": {
+    "pairCount": 31,
+    "entryCaseCount": 62,
+    "firstDecisionBlock": 6793382,
+    "lastDecisionBlock": 7001382,
+    "selectedV2": 1,
+    "selectedV3": 30,
+    "controlV2": 3,
+    "controlV3": 28,
+    "chronology": "development_only_consumed_period",
+    "selection": "first and only five-confirmation threshold crossing per token; permanent abstention when the contemporaneous control is unavailable or already used"
+  },
+  "sources": {
+    "signalConfiguration": {
+      "path": "config/searcher-repeat-confirmation-development-v1.json",
+      "sha256": "b87274befd3b4b77710714971e0b2a249c96c29a0f21ce21f815d6dc705d4a52"
+    },
+    "selectionManifest": {
+      "path": "data/research/searcher-repeat-confirmation-development-v1.json",
+      "sha256": "f6693a5ad61a2bbd2fa0f717670e2fdb7184146cf0b1272e07200bc302460cbd",
+      "generatedAt": 1784028773825
+    },
+    "selectionReport": {
+      "path": "data/research/searcher-repeat-confirmation-development-v1-report.json",
+      "sha256": "5295c428f28af101b3bf89613b8df9220e206bc1cda4f7f8102d05990ef736ad"
+    },
+    "entryManifest": {
+      "path": "data/oracle/searcher-repeat-confirmation-development-v1-entry.json",
+      "sha256": "85609f246af41ed61a4c4c78afc5f6201040ddf1478f40dea9a3243fd1873b31"
+    },
+    "attributionSidecar": {
+      "path": "data/oracle/searcher-repeat-confirmation-development-v1-attribution.json",
+      "sha256": "f02cc437bf3bb6ffd9e955a1c26bf899e7e49e3b017b3eaef53dd969d444e500"
+    },
+    "exitPlan": {
+      "path": "data/research/searcher-repeat-confirmation-development-v1-exit-plan.json",
+      "sha256": "85994f1e2deafe005a5b88a221ee814ecb978eebf298d76ece0e8bb614ed9020"
+    },
+    "poolRegistry": {
+      "path": "data/history/full/pools.json",
+      "sha256": "da8e28fb0118aa669b6312e6aef816745deac6810ec268dedb26c8966e4a8c4b"
+    },
+    "activityDatabase": {
+      "path": "data/research/searcher-activity.sqlite",
+      "sha256": "46f1d1828f802dc7290382a46e36b7137a3be3e78446e847c9708459284ab113"
+    },
+    "frozenPublicRanker": {
+      "path": "data/research/searcher-public-ranker-5eb1-development-v1.json",
+      "sha256": "3360f9046e3256776f8bbac0dc0890b56788c0bbf9668e3695e97524a5a7c5f7"
+    },
+    "v1TokenQuarantine": {
+      "path": "data/research/searcher-public-ranker-exogenous-replay-v1.json",
+      "sha256": "edb83a9a1cc26da6ba3635bf8715202d44627e7e7e1df0f40d344c53f798d412"
+    },
+    "v2TokenQuarantine": {
+      "path": "data/research/searcher-public-gated-replay-v2.json",
+      "sha256": "7596fb4b1ae8d6f29742d049142deab8ca270b748430b354e1a8c562f09bfa92"
+    }
+  },
+  "implementation": {
+    "selectorSha256": "c5b087183279109e4ffe92f580dd865d533140abb726379c88bf95149f9a37b1",
+    "oracleAdapterSha256": "f017f65ef35bf4b4044ddca55a3643104a56b9d837ead01753ac1e48f28f43df",
+    "entryRunnerSha256": "2ca525726ad529696c60ed12c45749bf990a9539e11fb2299b35138f9ba2a1c7",
+    "exitBuilderSha256": "2203eb68529793967a00db17ea1a381eca0e62b7d885bf338facd30845ea4d0b",
+    "exitRunnerSha256": "88c2f2455596725bcf987609578e04ced89e4fe98564c0a73c99cd32f18c76ac",
+    "blockFeeIndexerSha256": "21cbc7af8d674d5ed69004c26eae048682633fde64ce538e74003f546047d584",
+    "evaluatorSha256": "e1b634174dc87c612079b08f07eb40be7df500229c3b3d679ce84fd8263b914a"
+  },
+  "executionReplay": {
+    "fixedQuoteNotionalRaw": "14000000000000000",
+    "quoteAsset": "canonical_WETH",
+    "entryForkBlock": "fifth_confirmation_observation_block",
+    "exitForkBlock": "entry_block_plus_150",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair",
+    "entryRetryPolicy": "retry_setup_failed_only_without_changing_case_inputs",
+    "exitRetryPolicy": "retry_setup_failed_only_without_changing_case_inputs"
+  },
+  "evaluation": {
+    "chronology": "report pooled, earliest half, and latest half",
+    "unit": "unique_token_matched_pair",
+    "primaryHorizon": "b150",
+    "metrics": [
+      "selected_after_gas_mean",
+      "selected_after_gas_median",
+      "selected_leave_best_five_out_mean",
+      "selected_cluster_bootstrap_95",
+      "selected_minus_control_after_gas_mean",
+      "selected_minus_control_cluster_bootstrap_95"
+    ],
+    "developmentRobustnessGate": "selected mean, median, leave-best-five mean, and bootstrap lower bound must be positive; matched selected-minus-control mean and bootstrap lower bound must be positive; direction must not reverse across chronological halves",
+    "interpretation": "This consumed development period can reject or refine the mechanism but cannot establish production profitability.",
+    "laterDataPolicy": "Do not query later-period exact returns unless this frozen development mechanism passes the robustness gate; if it passes, freeze unchanged logic on disjoint later tokens before replay."
+  }
+}

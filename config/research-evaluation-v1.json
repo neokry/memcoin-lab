@@ -1,0 +1,22 @@
+{
+  "horizonKey": "m5",
+  "minimumResolvedSamplesPerSplit": 15,
+  "selectionObjective": "bootstrap_lower_mean_net_return_bps",
+  "bootstrap": {
+    "samples": 10000,
+    "confidenceLevel": 0.95,
+    "seed": "robinhood-chain-research-v1"
+  },
+  "policies": [
+    {
+      "id": "v1-m5-top25-positive-flow-liquidity-safe",
+      "lookbackKey": "m5",
+      "maximumQuoteFlowRank": 25,
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "requireLeader": false,
+      "allowedHolderStatuses": ["pass", "veto"],
+      "allowedLiquidityStatuses": ["pass"]
+    }
+  ]
+}

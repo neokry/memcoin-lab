@@ -1,0 +1,26 @@
+{
+  "generatedAt": 1784004792436,
+  "fixedQuoteAmountRaw": "1",
+  "maxControlsPerEvent": 1,
+  "deterministicSeed": "searcher-replay-5eb1-composite-v1",
+  "developmentEndBlock": 6248791,
+  "embargoBlocks": 500,
+  "calipersTunedThroughBlock": 6248791,
+  "mechanismRule": {
+    "candidateAddress": "0x5EB1f5fAC5de83e11437EF1ae49baF5586E8421e",
+    "feature": "poolAgeBlocks",
+    "direction": "lte",
+    "threshold": 45,
+    "hypothesisProvenance": "searcher-edge-chronology.json schema 1 development-only rule",
+    "tunedThroughBlock": 6248791
+  },
+  "calipers": {
+    "requireSameAmmVersion": true,
+    "maxPoolAgeBlocksDifference": null
+  },
+  "horizons": [
+    { "key": "b100", "delayBlocks": 100 },
+    { "key": "b250", "delayBlocks": 250 },
+    { "key": "b500", "delayBlocks": 500 }
+  ]
+}

@@ -1,0 +1,29 @@
+[Unit]
+Description=Robinhood Chain normalized historical research dataset
+Requires=memecoin-lab-block-times.service
+After=memecoin-lab-block-times.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/mnt/t7/Code/robinhood-memecoin-lab
+ExecStart=/usr/local/bin/node dist/src/research/build-dataset.js
+ExecStartPost=/usr/local/bin/node dist/src/research/audit-dataset.js data/research/dataset data/research/dataset-audit.json
+Environment=RESEARCH_HISTORY_DIR=data/history/full
+Environment=RESEARCH_OUTPUT_DIR=data/research/dataset
+Environment=RESEARCH_BLOCK_TIME_DB_PATH=data/research/block-times.sqlite
+Environment=RESEARCH_ENTRY_DELAY_MS=60000
+Environment=RESEARCH_REFERENCE_RESERVE_SHARE_BPS=10
+Environment=RESEARCH_MAX_RESERVE_SHARE_BPS=100
+Environment=RESEARCH_MAX_PRICE_IMPACT_BPS=300
+Environment=RESEARCH_SLIPPAGE_BPS=500
+Environment=RESEARCH_AUDIT_PATH=data/research/dataset-audit.json
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/mnt/t7/Code/robinhood-memecoin-lab/data
+
+[Install]
+WantedBy=default.target

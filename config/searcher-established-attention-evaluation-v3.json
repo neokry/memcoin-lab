@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784021395431,
+  "status": "preregistered_before_formal_v3_cohort_materialization_or_any_v3_entry_exit_or_return_query",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only historical research on isolated forks. No wallet connections, private keys, signing, order construction, transaction broadcasting, automated trading, or live execution.",
+  "hypothesis": "The observable 5EB1 edge is an established-pool attention trigger rather than a launch-only trigger: recent buy-dominant flow with actor-derived minimum swap and routing-recipient breadth may turn the previously validated relative ranking effect into positive absolute expectancy.",
+  "postHocDisclosure": {
+    "v1AndV2OutcomesAreDevelopmentOnly": true,
+    "v2Finding": "The strict young-pool gate produced a robust positive selected-minus-control effect but negative selected absolute return at both delayed and immediate timing.",
+    "v2ExploratoryBreadthFinding": "Recipient breadth was the clearest but imprecise cutoff-known association; all intervals included chance and positive subgroup means were winner-sensitive.",
+    "thresholdSource": "Every V3 gate threshold is a frozen quantile of actor-selected development choices, not a threshold optimized on V1 or V2 returns.",
+    "forbidV1OrV2OutcomeReuseAsConfirmation": true
+  },
+  "provenance": {
+    "developmentChoiceSetReportPath": "data/research/searcher-full-choice-sets-5eb1-development-v1-report.json",
+    "developmentChoiceSetReportSha256": "c98a4d7467bb6d50b46b17669687a74aa424fb68c543f1cb6ca64bc9484f81ac",
+    "developmentChoiceSetDatabasePath": "data/research/searcher-full-choice-sets-5eb1-development-v1.sqlite",
+    "developmentChoiceSetDatabaseSha256": "4094a8803fa42cb6763c26ee33920e5ba8e30ec3b2d70321380208b021f9d901",
+    "frozenModelPath": "data/research/searcher-public-ranker-5eb1-development-v1.json",
+    "frozenModelSha256": "3360f9046e3256776f8bbac0dc0890b56788c0bbf9668e3695e97524a5a7c5f7",
+    "actorFreeEpochDatabasePath": "data/research/searcher-exogenous-epochs-v1.sqlite",
+    "actorFreeEpochDatabaseSha256": "f5d5f95e092a06b7b16feba1f225f63b43a20d45c6b8093ddb9147474fc87451",
+    "actorFreeEpochReportPath": "data/research/searcher-exogenous-epochs-v1-report.json",
+    "actorFreeEpochReportSha256": "0e21cf563bda3c0b2efe8d4d7283306630a2a91c302b275cd6563553658cf1d4",
+    "actorPnlPath": "data/research/searcher-pnl.json",
+    "actorPnlSha256": "ec1e8dd1774681822468388feba7e49b9db3be30b22389e26d9fdee2764e1536",
+    "actorLifecyclePath": "data/research/searcher-edge-analysis.json",
+    "actorLifecycleSha256": "e7afd4b1f94a9e3ccaae45ae95cfdf9ee19b394a73ccdbf2c59b9d2087687de9",
+    "v2DelayedEvaluationPath": "data/oracle/searcher-public-gated-v2-delayed-evaluation.json",
+    "v2DelayedEvaluationSha256": "b2b97cb918b449d0da67cf347bca92609124fc36c3e23de3d55c4874f95c3194",
+    "v2ImmediateEvaluationPath": "data/oracle/searcher-public-gated-v2-immediate-evaluation.json",
+    "v2ImmediateEvaluationSha256": "fadafd672ca29cf3ed5f6ef94a17d2121633bb0b2e65f0076e11720f4d9e44a8"
+  },
+  "actorDerivedGate": {
+    "minimumPoolAgeBlocks": 102,
+    "maximumLastSwapRecencyBlocks": 3,
+    "minimumPriorSwaps600Blocks": 10,
+    "minimumDistinctPriorRoutingRecipients600Blocks": 9,
+    "minimumBuyShareBps600Blocks": 6703,
+    "quantileDerivation": {
+      "poolAge": "actor-selected development lower quartile",
+      "recency": "actor-selected development 90th percentile upper bound",
+      "priorSwaps": "actor-selected development lower quartile",
+      "distinctPriorRoutingRecipients": "actor-selected development lower quartile",
+      "buyShare": "actor-selected development lower quartile"
+    },
+    "developmentChoiceFingerprint": {
+      "actorSelectedTotal": 8845,
+      "actorSelectedPassing": 3431,
+      "actorSelectedPassingRate": 0.3879027699265122,
+      "skippedAlternativesTotal": 1172481,
+      "skippedAlternativesPassing": 9432,
+      "skippedAlternativesPassingRate": 0.0080444800384825,
+      "actorSelectionOddsRatio": 78.14418871862695,
+      "earlyHalfActorSelectedPassing": 1555,
+      "earlyHalfActorSelectedTotal": 4423,
+      "lateHalfActorSelectedPassing": 1876,
+      "lateHalfActorSelectedTotal": 4422
+    },
+    "routingRecipientCaveat": "Distinct event recipients measure routing-recipient breadth, not verified independent wallets or economic actors.",
+    "forbidThresholdWeakening": true
+  },
+  "quarantine": {
+    "v2FormalLastDecisionBlock": 6790392,
+    "fullEmbargoBlocks": 500,
+    "firstPermittedDecisionBlock": 6790893,
+    "lastAvailableFrozenDecisionBlock": 7354492,
+    "excludeEveryDevelopmentUniverseToken": true,
+    "excludeEveryV1SelectedAndControlToken": true,
+    "excludeEveryV2SelectedAndControlTokenIncludingPriceExcludedTail": true
+  },
+  "caseSelection": {
+    "schedule": "existing_actor_free_100_block_arithmetic_epochs",
+    "order": "decision_block_ascending",
+    "selected": "original_highest_frozen_model_score_member_passing_every_actor_derived_gate",
+    "control": "original_highest_frozen_model_score_member_failing_at_least_one_actor_derived_gate",
+    "maximumPairs": 200,
+    "maximumPairsPerEpoch": 1,
+    "tokenReuse": "permanent_cohort_quarantine_after_first_selected_or_control_use",
+    "usedOriginalCandidatePolicy": "skip_entire_epoch_without_rank_fallthrough",
+    "stopRule": "first_200_valid_unique_pairs_or_exhaust_frozen_schedule",
+    "forbidOutcomeAwareReplacement": true,
+    "feasibilityDisclosure": "An actor-free count-only scan before this freeze found 2740 later scheduled epochs and 686 unique tokens satisfying the gate before V1/V2 token quarantine. No V3 price, execution, exit, or return was queried."
+  },
+  "executionReplay": {
+    "fixedQuoteNotionalRaw": "14000000000000000",
+    "quoteAsset": "canonical_WETH",
+    "notionalRationale": "0.014 WETH closely matches the prior 25 USD replay size near the frozen V2 historical ETH price while removing unavailable post-V2 historical-USD oracle coverage from return measurement.",
+    "featureCutoff": "decision_block_minus_1",
+    "entryForkBlock": "decision_block",
+    "primaryExitForkBlock": "decision_block_plus_100",
+    "diagnosticExitForkBlock": "decision_block_plus_150",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "returnDenomination": "quote_WETH_after_exact_gas",
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair_at_that_horizon",
+    "forbidCrossHorizonResultReuse": true
+  },
+  "evaluation": {
+    "primary": "b100_selected_absolute_after_gas_fixed_quote_notional_return",
+    "secondary": "b100_selected_minus_same_epoch_gate_failing_control_after_gas_return",
+    "exitTimingDiagnostic": "full_inventory_b150_return_and_paired_b150_minus_b100_return_on_identical_frozen_cases",
+    "bootstrapIterations": 10000,
+    "bootstrapUnit": "connected_token_cluster",
+    "promotionCriteria": {
+      "b100SelectedMeanAfterGasBpsGreaterThan": 0,
+      "b100SelectedClusterLower95BpsGreaterThan": 0,
+      "b100SelectedMedianAfterGasBpsGreaterThan": 0,
+      "b100SelectedLeaveBestFiveOutMeanBpsGreaterThan": 0,
+      "b100MatchedDeltaClusterLower95BpsGreaterThan": 0
+    },
+    "b150PromotionEligible": false,
+    "multipleTestingPolicy": "Only B100 is promotion eligible. B150 can generate a separately frozen disjoint follow-up but cannot rescue a failed V3 primary result."
+  },
+  "limitations": [
+    "The gate reproduces actor choice behavior, not proven causal profitability.",
+    "The fixed WETH notional tests quote-denominated on-chain expectancy and price impact; a production USD-sizing claim still requires independently frozen historical ETH-USD coverage.",
+    "The actor PnL screen is optimistic because approval-only gas may be omitted and finite indexing can leave inventory unresolved.",
+    "The available frozen later interval is historical and still requires prospective read-only shadow validation after any retrospective pass."
+  ]
+}

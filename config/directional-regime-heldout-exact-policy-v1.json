@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784047998721,
+  "status": "frozen_after_feature_only_selection_before_heldout_pricing_or_exact_replay",
+  "researchOnly": true,
+  "sources": {
+    "heldoutPolicyPath": "config/directional-regime-heldout-policy-v1.json",
+    "heldoutPolicySha256": "5dfd5a51d8559ea35b7ffbdacb924d0dd101e36bbb76aa928e87190c0455582f",
+    "heldoutSelectionPath": "data/research/directional-regime-heldout-selection-v1.json",
+    "heldoutSelectionSha256": "e273aa311a5b90545d40de350f5a0708b02406f26e77043dd65a5e51ef0de004",
+    "poolRegistryPath": "data/research/directional-pool-registry-freeze-v1.json",
+    "poolRegistrySha256": "11238870412ec7d96a2001a07efaedb20a639c763789f4f6d205d442dd29fd75",
+    "blockTimesDatabasePath": "data/research/directional-block-times-freeze-v1.sqlite",
+    "blockTimesDatabaseSha256": "de993455fc211c9b0b1a6f466bde597aa4f4493d9cbff00c1b77f7a5ca5d4e69",
+    "pricingDatabasePath": "data/research/directional-pricing-freeze-v1.sqlite",
+    "pricingDatabaseSha256": "3bebd7a86984e02cb314512107b673ad98b8b8936329b62e909cd84c4b27d951"
+  },
+  "selection": {
+    "expectedPairs": 43,
+    "expectedCases": 86,
+    "expectedPairIdentitySha256": "dced92be8514e4f37f163a963c9625ee8d772131d3edc1915ab39667e722f342",
+    "signalAmmVersion": "v3",
+    "minimumDecisionSpacingBlocks": 500,
+    "permanentTokenReuseBan": true
+  },
+  "sizing": {
+    "quoteAsset": "canonical_WETH",
+    "fixedNotionalUsdE8": "2500000000",
+    "causalSizingBlock": "decision_block_minus_1",
+    "maximumPriceAgeSeconds": 86400,
+    "maximumTimestampSampleLagBlocks": 25
+  },
+  "entry": {
+    "featureCutoff": "decision_block_minus_1",
+    "forkBlock": "decision_block",
+    "maximumImmediateRoundTripLossBps": 300,
+    "entryResultReadBeforeFreeze": false
+  },
+  "exit": {
+    "primaryHorizonBlocks": 150,
+    "fullEligibleTokenBalance": true,
+    "exitResultReadBeforeFreeze": false
+  },
+  "costs": {
+    "historicalBaseFeeMultiplierBps": 20000,
+    "includeEntryGas": true,
+    "includeExitGas": true,
+    "includeApprovalGas": true
+  },
+  "safety": {
+    "heldoutPricingReadBeforeFreeze": false,
+    "heldoutExecutionReadBeforeFreeze": false,
+    "heldoutReturnReadBeforeFreeze": false,
+    "walletSigningOrderConstructionBroadcastingAndAutomatedTradingForbidden": true
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784047383426,
+  "status": "frozen_after_discovery_selection_before_internal_validation",
+  "protocolPath": "config/directional-regime-risk-veto-study-v1.json",
+  "protocolSha256": "969256d6ec371fa379001541f8ce598571445fecd8c292c976ec80ab8fd51b61",
+  "selectionPath": "data/research/directional-regime-risk-veto-selection-v1.json",
+  "selectionSha256": "35af5dde1582bb751f5dfd05ddbb9f51093ade884db8d8d1f73f39cb6f94e2b5",
+  "attributionSha256": "19951dbbe47f4aba445334e20aecaf037777e7ccd14ddfd902f3b6325f239bfc",
+  "exactEvaluationSha256": "b1815a2e64a0b10e6229d6523bdf9ecf5cb284228e807b3df92dd5fbe8372a44",
+  "evaluatorSourcePath": "src/research/evaluate-directional-regime-risk-veto.ts",
+  "evaluatorSourceSha256": "e6d9aa23b489027f1807a74e013c2090cc82b234d986e4790bf8b3a90aa93f91",
+  "internalValidationRunBeforeFreeze": false,
+  "syntheticTestsPassed": 4,
+  "reportPolicy": "aggregate_only_no_per_case_validation_returns"
+}

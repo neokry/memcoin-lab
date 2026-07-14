@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784020338503,
+  "status": "frozen_after_immediate_entry_replay_and_before_any_immediate_v2_exit_replay",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only isolated historical forks only. No wallet connections, private keys, signing against live networks, order construction, transaction broadcasting, automated trading, or live execution.",
+  "extends": {
+    "path": "config/searcher-public-gated-exit-replay-freeze-v2.2.json",
+    "sha256": "42dca601e2318464d175bc5914d9a6f29e32ff279322fb0e6b08503f78bc40c6",
+    "scope": "The preregistered non-promotion-eligible immediate timing diagnostic only. Primary delayed outcomes are already known and cannot alter this frozen token set, entry block, exit block, costs, or accounting."
+  },
+  "immediateDiagnosticEntryEvidence": {
+    "entryBlockOffset": 0,
+    "entryManifestPath": "data/oracle/searcher-public-gated-v2-immediate-entry.json",
+    "entryManifestSha256": "8aee52fc54502907a2160150f960efe04c94e0eac6b284db06fc4f4021433981",
+    "entryReportPath": "data/oracle/searcher-public-gated-v2-immediate-entry-report.json",
+    "entryReportSha256": "84815cc79d4dc664d3057b7a60b0df765e7a20d9fd92bd1e19b799b2d9ca1fa9",
+    "entryStatusCounts": {
+      "complete": 205,
+      "buy_reverted": 1,
+      "measurementFailures": 0
+    },
+    "failedEntryAccounting": "total_loss_without_exit_case",
+    "immediateB100ReturnsObservedBeforeFreeze": false
+  },
+  "frozenJoinInputs": {
+    "attributionPath": "data/oracle/searcher-public-gated-v2-immediate-attribution.json",
+    "attributionSha256": "bc1189e2e4dc1ebb9c615fa142a034d959eaaf4e7c1b914d6370aa539c1fb15d",
+    "exitPlanPath": "data/research/searcher-public-gated-v2-immediate-exit-plan.json",
+    "exitPlanSha256": "d276b651f725a7196ca6688d173564f57b80994d85e151e78368d0df48943653"
+  },
+  "frozenExitReplay": {
+    "exitManifestPath": "data/oracle/searcher-public-gated-v2-immediate-exits.json",
+    "exitManifestSha256": "cb758cf29d4b99cd6bb69b29776a8d8ad4e8751ceab60c250e18dc2cbd2426a2",
+    "timestampedExitManifestPath": "data/oracle/searcher-public-gated-v2-immediate-exits-timestamped.json",
+    "timestampedExitManifestSha256": "b7bb6776bdd079d07fa3acd610dfc6f4eb7abf2aed355c7556126571f2204e8c",
+    "sourcePairs": 103,
+    "fullyEmittedPairs": 102,
+    "partiallyEmittedPairs": 1,
+    "emittedExitCases": 205,
+    "uniqueExitBlocks": 103,
+    "exitForkBlock": "original_decision_block_plus_100"
+  },
+  "unchangedEvaluationPolicy": {
+    "promotionEligible": false,
+    "notionalUsdE8": "2500000000",
+    "maximumHistoricalPriceAgeSeconds": 21600,
+    "historicalBaseFeeMultiplierBps": 20000,
+    "bootstrapIterations": 10000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair"
+  }
+}

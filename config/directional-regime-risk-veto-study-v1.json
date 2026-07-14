@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784046602354,
+  "status": "preregistered_before_any_per_case_feature_outcome_join",
+  "administrativeAmendment": {
+    "timing": "before_any_real_per_case_feature_outcome_join",
+    "reason": "Corrected chainId typo from 46630 to repository constant 4663 after synthetic test failure.",
+    "supersededSha256": "306b3451e3d8edcb502e85dce7d0534e9701342d6e327629a4a68dcdb49e0891",
+    "strategySplitCandidatesThresholdsAndEvaluationRulesChanged": false
+  },
+  "purpose": "Test whether one causal actor-independent feature veto improves the frozen leader rule without assuming thin-tailed returns.",
+  "sources": {
+    "attributionPath": "data/research/directional-regime-development-entry-attribution-v1.1.json",
+    "attributionSha256": "19951dbbe47f4aba445334e20aecaf037777e7ccd14ddfd902f3b6325f239bfc",
+    "exactEvaluationPath": "data/research/directional-regime-development-evaluation-v1.1.json",
+    "exactEvaluationSha256": "b1815a2e64a0b10e6229d6523bdf9ecf5cb284228e807b3df92dd5fbe8372a44",
+    "exactPolicyPath": "config/directional-regime-exact-development-policy-v1.1.json",
+    "exactPolicySha256": "abee176d9651fd8a6af1395fd3465c33f501997edfc2d1b2224ded2cb5360f0c"
+  },
+  "dataBoundaries": {
+    "expectedPairs": 96,
+    "discoveryPairs": 60,
+    "internalValidationPairs": 36,
+    "splitUnit": "pair",
+    "splitOrder": "decision_block_then_pair_id",
+    "discoveryUsesFirstPairs": true,
+    "validationMayNotInfluenceCandidateSelection": true,
+    "heldOutDataRead": false,
+    "permanentTokenReuseBanInherited": true
+  },
+  "strategy": {
+    "role": "signal",
+    "entry": "existing_exact_fixed_25_usd_entry_at_decision_block",
+    "exit": "existing_exact_full_exit_at_b_plus_150",
+    "costs": "existing_2x_historical_base_fee_and_exact_gas",
+    "marketFailures": "zero_proceeds_plus_attempted_gas",
+    "measurementFailures": "excluded_and_reported",
+    "candidateForm": "one_feature_predicate_only",
+    "absoluteAbstention": "a_failed_predicate_is_no_trade"
+  },
+  "candidateSelection": {
+    "minimumResolvedDiscoverySignals": 36,
+    "bootstrapIterations": 10000,
+    "bootstrapSeed": "directional-risk-veto-v1-discovery",
+    "primaryMetric": "cluster_bootstrap_lower_95_capital_return_bps",
+    "requireDiscoveryCapitalReturnPositive": true,
+    "tieBreakOrder": [
+      "higher_bootstrap_lower_95_capital_return_bps",
+      "higher_capital_return_bps",
+      "higher_retained_signal_count",
+      "lexicographically_lower_candidate_id"
+    ],
+    "selectExactlyOneEligibleCandidate": true,
+    "selectNoneWhenNoCandidateIsEligible": true
+  },
+  "candidates": [
+    {
+      "id": "amm_v2_only",
+      "field": "ammVersion",
+      "operator": "eq",
+      "value": "v2"
+    },
+    {
+      "id": "amm_v3_only",
+      "field": "ammVersion",
+      "operator": "eq",
+      "value": "v3"
+    },
+    {
+      "id": "launch_age_at_least_1000",
+      "field": "memberFeatures.launchAgeBlocks",
+      "operator": "gte",
+      "value": 1000
+    },
+    {
+      "id": "launch_age_at_least_2500",
+      "field": "memberFeatures.launchAgeBlocks",
+      "operator": "gte",
+      "value": 2500
+    },
+    {
+      "id": "recency_at_most_25",
+      "field": "memberFeatures.recencyBlocks",
+      "operator": "lte",
+      "value": 25
+    },
+    {
+      "id": "recency_at_most_50",
+      "field": "memberFeatures.recencyBlocks",
+      "operator": "lte",
+      "value": 50
+    },
+    {
+      "id": "leader_persistence_at_least_4",
+      "field": "marketFeatures.leaderPersistenceEpochs",
+      "operator": "gte",
+      "value": 4
+    },
+    {
+      "id": "leader_persistence_at_least_6",
+      "field": "marketFeatures.leaderPersistenceEpochs",
+      "operator": "gte",
+      "value": 6
+    },
+    {
+      "id": "leader_market_share_at_least_2500",
+      "field": "marketFeatures.leaderMarketBuyShareBps",
+      "operator": "gte",
+      "value": 2500
+    },
+    {
+      "id": "leader_market_share_at_least_3500",
+      "field": "marketFeatures.leaderMarketBuyShareBps",
+      "operator": "gte",
+      "value": 3500
+    },
+    {
+      "id": "leader_to_second_at_least_20000",
+      "field": "marketFeatures.leaderToSecondBuyFlowBps",
+      "operator": "gte",
+      "value": 20000
+    },
+    {
+      "id": "market_buy_share_at_least_6500",
+      "field": "marketFeatures.marketBuyShareBps",
+      "operator": "gte",
+      "value": 6500
+    },
+    {
+      "id": "short_buy_share_at_least_8500",
+      "field": "memberFeatures.shortBuyShareBps",
+      "operator": "gte",
+      "value": 8500
+    },
+    {
+      "id": "buy_acceleration_at_least_10000",
+      "field": "memberFeatures.buyRateAccelerationBps",
+      "operator": "gte",
+      "value": 10000
+    },
+    {
+      "id": "short_recipients_at_least_20",
+      "field": "memberFeatures.shortRecipients",
+      "operator": "gte",
+      "value": 20
+    }
+  ],
+  "internalValidation": {
+    "runOnlyAfterSelectedCandidateAndImplementationAreHashFrozen": true,
+    "minimumResolvedSignals": 20,
+    "bootstrapIterations": 10000,
+    "bootstrapSeed": "directional-risk-veto-v1-validation",
+    "minimumBootstrapProbabilityPositiveBps": 8000,
+    "requireCapitalReturnPositive": true,
+    "chronologicalSegments": 2,
+    "minimumPositiveChronologicalSegments": 1,
+    "bankrollNotionals": 20,
+    "maximumPeakToTroughDrawdownBps": 2000,
+    "requireEndingBankrollAboveInitial": true,
+    "pairedControlComparisonIsSecondary": true,
+    "medianReturnIsDiagnostic": true,
+    "leaveBestOneFiveAndTopDecileAreDiagnostic": true,
+    "largestWinnerContributionIsDiagnostic": true,
+    "verdicts": [
+      "internal_validation_pass",
+      "internal_validation_fail",
+      "no_eligible_candidate"
+    ]
+  },
+  "promotionBoundary": {
+    "internalValidationPassDoesNotProveProductionProfitability": true,
+    "heldOutEvaluationRequiresASeparateFrozenProtocol": true,
+    "prospectivePaperValidationRequired": true,
+    "walletSigningBroadcastingAndAutomatedTradingForbidden": true
+  }
+}

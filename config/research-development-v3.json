@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 3,
+  "analysisLabel": "exploratory/development-only",
+  "expectedCohortSize": 300,
+  "requiredEffectiveGasPriceMultiplierBps": 20000,
+  "horizons": ["m5", "h1", "h6"],
+  "periods": [
+    {
+      "id": "development-period-1",
+      "startAt": 1779408000000,
+      "endAt": 1781913600000,
+      "expectedCount": 100
+    },
+    {
+      "id": "development-period-2",
+      "startAt": 1782000000000,
+      "endAt": 1782864000000,
+      "expectedCount": 100
+    },
+    {
+      "id": "development-period-3",
+      "startAt": 1782950400000,
+      "endAt": 1783728000000,
+      "expectedCount": 100
+    }
+  ],
+  "bootstrap": {
+    "samples": 20000,
+    "confidenceLevel": 0.95,
+    "seed": "development-robustness-v3-completed-300"
+  },
+  "execution": {
+    "maximumRoundTripLossBps": 300
+  },
+  "selection": {
+    "criterion": "stability_flag"
+  },
+  "policies": [
+    {
+      "id": "development-broad-active",
+      "lookbackKey": "m5",
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": null,
+      "maximumQuoteFlowRank": null,
+      "requireLeader": false
+    },
+    {
+      "id": "development-positive-flow",
+      "lookbackKey": "m5",
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "maximumQuoteFlowRank": null,
+      "requireLeader": false
+    },
+    {
+      "id": "development-top25-positive-flow",
+      "lookbackKey": "m5",
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "maximumQuoteFlowRank": 25,
+      "requireLeader": false
+    },
+    {
+      "id": "development-leader-positive-flow",
+      "lookbackKey": "m5",
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "maximumQuoteFlowRank": 1,
+      "requireLeader": true
+    }
+  ]
+}

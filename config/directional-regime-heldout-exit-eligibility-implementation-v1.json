@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784048879005,
+  "status": "frozen_after_complete_heldout_entries_before_exit_manifest",
+  "builderSourcePath": "src/research/build-directional-regime-heldout-exits.ts",
+  "builderSourceSha256": "299e9749d73f40d2aaa26f52021b175e0d9d7c2533296f73a3bbf200f0067cfb",
+  "expectedCases": 86,
+  "hashes": {
+    "entryManifestSha256": "ff215989fe4adaaf791837a54a8c81c115c106affdb1085c241a22e2b0339c0c",
+    "entryResultSha256": "a6d3025671424433d045866540faa285266d2d6affec6ccd1e3667407485c4da",
+    "attributionSha256": "d20f15e193a3d88c847c90e24e32bd66c327648e6857e5fa46aca82420e7b22f",
+    "exitPlanSha256": "44506fe23edc33f367be011f6847dbc340d81e1775471ff8e676fe9a15d3d679"
+  },
+  "eligibilityRule": "complete_roundtrip_loss_lte_300_bps",
+  "heldoutHorizonReturnReadBeforeFreeze": false,
+  "syntheticTestsPassed": 4
+}

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784018684000,
+  "status": "frozen_before_any_v2_anvil_entry_or_exit_replay",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only isolated historical forks only. No wallet connections, private keys, signing against live networks, order construction, transaction broadcasting, automated trading, or live execution.",
+  "supersedes": {
+    "path": "config/searcher-public-gated-exact-freeze-v2.json",
+    "sha256": "ef2e3dc063ab15930dae1ba30b9cb170a38213ae957b3e3f8788944740faf0dc",
+    "reason": "The first priced-manifest attempt wrote no outputs and found stale causal Chainlink evidence. Adapter-only handling was changed to apply the already-frozen whole-pair measurement-exclusion policy without replacement or threshold changes."
+  },
+  "cohort": {
+    "baseManifestPath": "data/research/searcher-public-gated-replay-v2.json",
+    "baseManifestSha256": "7596fb4b1ae8d6f29742d049142deab8ca270b748430b354e1a8c562f09bfa92",
+    "basePairs": 150,
+    "preExecutionMeasurementExclusions": 47,
+    "emittedPairs": 103,
+    "emittedCasesPerVariant": 206,
+    "exclusionReason": "stale_causal_chainlink_price",
+    "exclusionsIdenticalAcrossTimingVariants": true,
+    "emittedFirstDecisionBlock": 6319692,
+    "emittedLastDecisionBlock": 6532692,
+    "excludedFirstDecisionBlock": 6566592,
+    "excludedLastDecisionBlock": 6790392,
+    "rightCensoring": "All 47 exclusions are one contiguous later tail. No emitted pair occurs after the first exclusion.",
+    "replacementPolicy": "none"
+  },
+  "immutableSources": {
+    "preregistrationPath": "config/searcher-public-gated-evaluation-v2.json",
+    "preregistrationSha256": "e77f2d788751115739d71a6f4c773b0a881ca0704a5979a6d1d6860e0a27cb56",
+    "poolRegistryPath": "data/history/full/pools.json",
+    "poolRegistrySha256": "da8e28fb0118aa669b6312e6aef816745deac6810ec268dedb26c8966e4a8c4b",
+    "blockTimesPath": "data/oracle/searcher-public-gated-v2-block-times-freeze.sqlite",
+    "blockTimesSha256": "ed3ed147724fe35f101d26eb3543bf905c56e2a7f1e388611ce8e8765227cd05",
+    "pricingPath": "data/oracle/searcher-public-gated-v2-pricing-freeze.sqlite",
+    "pricingSha256": "26ec3265488e54f5be08816bf96c075b5c6d6926de030492c920623d6a98149b"
+  },
+  "delayedPrimary": {
+    "entryBlockOffset": 1,
+    "entryManifestPath": "data/oracle/searcher-public-gated-v2-delayed-entry.json",
+    "entryManifestSha256": "3b33bed20dd7dd7b287937fdac3a1b211b306aa91152c1289de4e8f41d390f8f",
+    "attributionPath": "data/oracle/searcher-public-gated-v2-delayed-attribution.json",
+    "attributionSha256": "2cccacf27e18c0bd9d7960e104e3714ac0fc5364bfe4b6c424676554cf27ac6b",
+    "exitPlanPath": "data/research/searcher-public-gated-v2-delayed-exit-plan.json",
+    "exitPlanSha256": "dbbc420060e18c6cb1fa084a0a2fbe632e79b9a1084557ae008760ffee91e7ce",
+    "promotionEligible": true
+  },
+  "immediateDiagnostic": {
+    "entryBlockOffset": 0,
+    "entryManifestPath": "data/oracle/searcher-public-gated-v2-immediate-entry.json",
+    "entryManifestSha256": "8aee52fc54502907a2160150f960efe04c94e0eac6b284db06fc4f4021433981",
+    "attributionPath": "data/oracle/searcher-public-gated-v2-immediate-attribution.json",
+    "attributionSha256": "bc1189e2e4dc1ebb9c615fa142a034d959eaaf4e7c1b914d6370aa539c1fb15d",
+    "exitPlanPath": "data/research/searcher-public-gated-v2-immediate-exit-plan.json",
+    "exitPlanSha256": "d276b651f725a7196ca6688d173564f57b80994d85e151e78368d0df48943653",
+    "promotionEligible": false
+  },
+  "executionPolicy": {
+    "notionalUsdE8": "2500000000",
+    "sizingPriceBlock": "causal_cutoff_decision_block_minus_1",
+    "exitForkBlock": "decision_block_plus_100",
+    "maximumHistoricalPriceAgeSeconds": 21600,
+    "historicalBaseFeeMultiplierBps": 20000,
+    "bootstrapIterations": 10000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair",
+    "forbidCrossVariantResultReuse": true
+  },
+  "implementation": {
+    "oracleAdapterPath": "src/research/build-searcher-strict-gated-oracle-cases.ts",
+    "oracleAdapterSha256": "e2fefead6eb2d5b3f5e5aa7419c0ecd622d70e78c1391d6660360dd5e440bc88",
+    "entryRunnerPath": "src/oracle/run.ts",
+    "entryRunnerSha256": "2ca525726ad529696c60ed12c45749bf990a9539e11fb2299b35138f9ba2a1c7",
+    "roundTripPath": "src/oracle/roundtrip.ts",
+    "roundTripSha256": "c06f28edd005c1acabbee804ed286837231ddbff2b5229ce0f798de4fd890ecb",
+    "exitBuilderPath": "src/research/build-searcher-oracle-exits.ts",
+    "exitBuilderSha256": "b703f35044472989fb03feed226f12c01b51e79ceceeb64f56a26203df36deb8",
+    "exitRunnerPath": "src/oracle/run-exits.ts",
+    "exitRunnerSha256": "88c2f2455596725bcf987609578e04ced89e4fe98564c0a73c99cd32f18c76ac",
+    "evaluatorPath": "src/research/evaluate-searcher-oracle-replay.ts",
+    "evaluatorSha256": "6cce9113e9426c51a1bce3d184a6ef82eabcb2d63dc50ec5ce178d9450645e2b"
+  },
+  "interpretationLimit": "The v2 exact replay can validate only the 103-pair measurable early segment. The 31.3 percent right-censored tail requires a separately frozen historical-USD coverage sensitivity before any production-profitability claim."
+}

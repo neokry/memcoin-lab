@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784024123368,
+  "status": "frozen_after_v3_entry_replay_and_before_any_v3_exit_replay",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only isolated historical forks only. No wallet connections, private keys, signing against live networks, order construction, transaction broadcasting, automated trading, or live execution.",
+  "extends": {
+    "path": "config/searcher-established-attention-exact-replay-freeze-v3.json",
+    "sha256": "65b2a5981d75401ba661b574628af503156b6015b0c5e15d251bfede0d05add7",
+    "scope": "Binds exact entry results and mechanically derived B100/B150 exit manifests before any exit-state or return observation. Cohort, horizons, costs, accounting, and promotion criteria are unchanged."
+  },
+  "entryEvidence": {
+    "entryManifestPath": "data/oracle/searcher-established-attention-v3-entry.json",
+    "entryManifestSha256": "72a1aea66096ef4403382144b3112072856c3d891b2af56013325503c3c6b160",
+    "entryReportPath": "data/oracle/searcher-established-attention-v3-entry-report.json",
+    "entryReportSha256": "bb8bf401d2dd354da18fc4312fb1a3eb624d4890e0ff3c72b3dcb8acd4453f4c",
+    "statusCounts": {
+      "complete": 396,
+      "buy_reverted": 1,
+      "sell_reverted": 3,
+      "infrastructureOrMeasurementFailures": 0
+    },
+    "failedEntryRoles": "four_controls",
+    "failedEntryAccounting": "total_loss_without_exit_case",
+    "b100OrB150ReturnsObservedBeforeFreeze": false
+  },
+  "frozenExitReplay": {
+    "exitManifestPath": "data/oracle/searcher-established-attention-v3-exits.json",
+    "exitManifestSha256": "d9fdea344affcf6340124b4b771308363004dbce130c25017118cb8e059d0515",
+    "timestampedExitManifestPath": "data/oracle/searcher-established-attention-v3-exits-timestamped.json",
+    "timestampedExitManifestSha256": "1bdbe752f012505274fcb39cac4a07b4fa378a9f784374e35ff1675171a1005b",
+    "sourcePairs": 200,
+    "fullyEmittedPairs": 196,
+    "partiallyEmittedPairs": 4,
+    "emittedEntryCases": 396,
+    "emittedExitCases": 792,
+    "uniqueExitBlocks": 400,
+    "horizons": [
+      {
+        "key": "b100",
+        "delayBlocks": 100,
+        "promotionEligible": true
+      },
+      {
+        "key": "b150",
+        "delayBlocks": 150,
+        "promotionEligible": false
+      }
+    ]
+  },
+  "unchangedEvaluationPolicy": {
+    "fixedQuoteNotionalRaw": "14000000000000000",
+    "quoteAsset": "canonical_WETH",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "bootstrapIterations": 10000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair_at_that_horizon"
+  }
+}

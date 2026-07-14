@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784026219853,
+  "status": "post_result_audit_record_for_pre_result_validation_correction",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only isolated historical forks only. No wallet connections, private keys, signing against live networks, order construction, transaction broadcasting, automated trading, or live execution.",
+  "extends": {
+    "path": "config/searcher-established-attention-exit-replay-freeze-v3.1.json",
+    "sha256": "d70f7fedd132783a7df60643bf446f6021b46239eee74a6ffa0287073117f4fd"
+  },
+  "sequence": {
+    "exitReplayCompletedBeforeEvaluatorCorrection": true,
+    "firstEvaluationAttemptComputedNoAggregateStatistics": true,
+    "firstEvaluationAbort": "Entry established-attention-ec6721c91164c5401b68-selected must be V3",
+    "correctedEvaluatorSourceModifiedAt": 1784026031342,
+    "evaluationArtifactGeneratedAt": 1784026173261,
+    "thisAuditRecordWasCreatedAfterEvaluation": true
+  },
+  "correction": {
+    "path": "src/research/evaluate-searcher-quote-replay.ts",
+    "frozenSha256": "05490bdf83018120682dd00f9f05bf6f688b0818253c8fd94d7105d701e7fcf2",
+    "correctedSha256": "e1b634174dc87c612079b08f07eb40be7df500229c3b3d679ce84fd8263b914a",
+    "scope": "Replace an incorrect requirement that every pool use the V3 AMM with a requirement that each exit AMM version equal its entry AMM version. The V3 experiment contains 38 V2-pool cases and 362 V3-pool cases by design.",
+    "statisticalLogicChanged": false,
+    "cohortOrArtifactChanged": false,
+    "costOrFailurePolicyChanged": false,
+    "horizonOrPromotionRuleChanged": false
+  },
+  "regressionTest": {
+    "path": "test/research-evaluate-searcher-quote-replay.test.ts",
+    "sha256": "cf656bab2c934ee4b3bf762fffdecbc6f9e45ba16d47efb30de9e7fdfb049ef1",
+    "focusedResult": "8_pass_0_fail"
+  },
+  "result": {
+    "path": "data/oracle/searcher-established-attention-v3-evaluation.json",
+    "sha256": "a156e98ffbfc0465050074fcf4eea8a2f6a9c200a6ddefb6fc81c927e96239e4",
+    "promotionStatus": "failed",
+    "interpretation": "The corrected result is non-promoting because the B100 absolute and matched criteria fail. Independently, the original freeze's implementation-hash clause means this corrected run cannot establish promotion even if its metrics had passed."
+  }
+}

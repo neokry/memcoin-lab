@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784031966789,
+  "status": "frozen_after_exact_dynamic_replay_and_fee_index_before_any_conditional_policy_return_computation",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "parentFreeze": {
+    "path": "config/searcher-conditional-exit-exact-development-v1.1.json",
+    "sha256": "49b2717af6591790c53b76c28aee3bd78cef8758952a8a8e8957ac1797dddedd"
+  },
+  "frozenPolicyGrid": {
+    "path": "config/searcher-conditional-exit-development-v1.json",
+    "sha256": "03fb41c50052e8ecf63d9f54c3af581d99ae5c733cf7823f76e713ef9d14dd5c"
+  },
+  "evaluator": {
+    "path": "src/research/evaluate-searcher-conditional-exit-development.ts",
+    "sha256": "64a4e942b09dabbbb009110256cc07169c96811c20b36cab3dab7f5e223d59fc",
+    "testPath": "test/research-evaluate-searcher-conditional-exit-development.test.ts",
+    "testSha256": "e966e77fa8284823c782dbb30981f946f37f6eb86c7f3202025b2a2d5ebbf19e",
+    "focusedTestsPassed": 9,
+    "focusedTestsFailed": 0,
+    "bootstrapIterations": 10000,
+    "gasMultiplierBps": 20000
+  },
+  "inputs": {
+    "entryManifest": {
+      "path": "data/oracle/searcher-repeat-confirmation-development-v1-entry.json",
+      "sha256": "85609f246af41ed61a4c4c78afc5f6201040ddf1478f40dea9a3243fd1873b31"
+    },
+    "entryReport": {
+      "path": "data/oracle/searcher-repeat-confirmation-development-v1-entry-report.json",
+      "sha256": "8e9b4deab19dd13365de1487052b4204da4ab68a855b3a509cfa6dc84151ea90"
+    },
+    "exitManifest": {
+      "path": "data/oracle/searcher-conditional-exit-development-v1.json",
+      "sha256": "fefd5eae7fe3c45b3ad3fc3dc7ccdf2d3beef2dfc326562311fc9d9ed9a7f934",
+      "caseCount": 236
+    },
+    "exitReport": {
+      "path": "data/oracle/searcher-conditional-exit-development-v1-report.json",
+      "sha256": "457fa4e52a5548cbed287635014adee3f292b355b80ba8b0e4f7f78d58961f53",
+      "complete": 228,
+      "sellReverted": 8,
+      "infrastructureOrMeasurementFailures": 0
+    },
+    "policySidecar": {
+      "path": "data/research/searcher-conditional-exit-development-v1-sidecar.json",
+      "sha256": "724a5606a4b4d1d65a69f2c0c9a626985e8ed2386cc11bda094a957cbdf8c165",
+      "pairCount": 31,
+      "assignmentCount": 248
+    },
+    "blockFeeIndex": {
+      "path": "data/oracle/searcher-conditional-exit-development-v1-block-fees.json",
+      "sha256": "cc81d243f429d939720fb137132a7c61f40f8194543d04683194fb7d2c8074ed",
+      "blockCount": 149
+    }
+  },
+  "audit": {
+    "conditionalPolicyReturnsComputed": false,
+    "laterDisjointPeriodQueried": false,
+    "walletOrPrivateKeyUsed": false,
+    "transactionBroadcast": false
+  }
+}

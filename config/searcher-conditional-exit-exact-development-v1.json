@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784030831476,
+  "status": "frozen_before_any_conditional_dynamic_exit_query_or_policy_return_evaluation",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "policyConfiguration": {
+    "path": "config/searcher-conditional-exit-development-v1.json",
+    "sha256": "03fb41c50052e8ecf63d9f54c3af581d99ae5c733cf7823f76e713ef9d14dd5c"
+  },
+  "implementation": {
+    "plannerPath": "src/research/build-searcher-conditional-exit-development.ts",
+    "plannerSha256": "303d99ae817e6736b4edb36c57a3be7007830206c3e0b2c4e9fd311a46129f7d",
+    "plannerTestSha256": "1237da5a98706426aaf46b829441cfc41072c9ab5cc0e9a849695c9a8ca8d452",
+    "exitRunnerSha256": "88c2f2455596725bcf987609578e04ced89e4fe98564c0a73c99cd32f18c76ac",
+    "equivalentResultSeederSha256": "075227dd362bf5ada45db254888f3cd9abd1bda447f8e63fe136074d5e43beda"
+  },
+  "exactInputs": {
+    "exitManifest": {
+      "path": "data/oracle/searcher-conditional-exit-development-v1.json",
+      "sha256": "fefd5eae7fe3c45b3ad3fc3dc7ccdf2d3beef2dfc326562311fc9d9ed9a7f934",
+      "uniqueCaseCount": 236
+    },
+    "policySidecar": {
+      "path": "data/research/searcher-conditional-exit-development-v1-sidecar.json",
+      "sha256": "724a5606a4b4d1d65a69f2c0c9a626985e8ed2386cc11bda094a957cbdf8c165",
+      "pairCount": 31,
+      "policyCount": 4,
+      "rolePolicyAssignments": 248
+    }
+  },
+  "equivalentEvidence": {
+    "sourceExitManifestSha256": "72e764b2e4b03d46ab8f1487c96ef954b69109694796752dc56210ed341c98c6",
+    "sourceExitReportSha256": "e72033c982e4d70bd1b3feac3c09cec62c7c7e8e9da6b9f42a3c44e62ac6d23a",
+    "rule": "Seed only cases whose full strict exit input is identical. A matching case id alone is insufficient.",
+    "expectedReusableB150Cases": 22
+  },
+  "execution": {
+    "isolatedHistoricalAnvilForksOnly": true,
+    "caseInputsMayChangeAfterFreeze": false,
+    "retryPolicy": "retry setup_failed only with byte-identical case input",
+    "marketFailureAccounting": "zero proceeds plus measured attempted gas",
+    "infrastructureOrMeasurementFailureAccounting": "exclude the whole matched pair for that policy pending input-identical retry"
+  },
+  "outcomeBoundaryAtFreeze": {
+    "trajectoryStateInspected": true,
+    "policyExitOffsetsInspected": true,
+    "newDynamicExitStateQueried": false,
+    "conditionalPolicyReturnsComputed": false,
+    "laterDisjointPeriodQueried": false
+  }
+}

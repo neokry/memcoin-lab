@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "cohortId": "rh-memecoin-v1",
+  "seed": "rh-memecoin-profitability-v1-frozen-2026-07-13",
+  "maximumPriceAgeSeconds": 3600,
+  "stressCasesPerClass": 25,
+  "windows": [
+    {
+      "split": "train",
+      "startAt": 1779408000000,
+      "endAt": 1781913600000,
+      "targetCount": 100
+    },
+    {
+      "split": "validation",
+      "startAt": 1782000000000,
+      "endAt": 1782864000000,
+      "targetCount": 100
+    },
+    {
+      "split": "test",
+      "startAt": 1782950400000,
+      "endAt": 1783728000000,
+      "targetCount": 100
+    }
+  ]
+}

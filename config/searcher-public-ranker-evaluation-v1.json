@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784011860134,
+  "status": "preregistered_before_model_fit_or_exogenous_return_replay",
+  "researchOnly": true,
+  "safetyBoundary": "read_only_no_wallet_keys_orders_signatures_broadcasts_or_trades",
+  "development": {
+    "choiceSetReport": "data/research/searcher-full-choice-sets-5eb1-development-v1-report.json",
+    "latestDecisionBlock": 6248791,
+    "embargoBlocks": 500,
+    "excludeEveryDevelopmentMemberToken": true
+  },
+  "modelSelection": {
+    "objectiveData": "development_choice_labels_only",
+    "forbidOutcomeReturnOrPnlTuning": true,
+    "chronologicalTrainFraction": 0.7,
+    "primaryMetric": "validation_top1_choice_accuracy",
+    "secondaryMetric": "validation_mean_reciprocal_rank"
+  },
+  "exogenousEpochs": {
+    "firstDecisionBlock": 6249292,
+    "lastDecisionBlock": 7354523,
+    "cadenceBlocks": 100,
+    "trailingWindowBlocks": 600,
+    "minimumEligibleUnseenTokens": 2,
+    "causalCutoff": "decision_block_minus_1",
+    "schedule": "fixed_arithmetic_block_grid_independent_of_wallets_activity_triggers_or_outcomes"
+  },
+  "caseSelection": {
+    "order": "decision_block_ascending",
+    "selected": "highest_frozen_model_score_then_lowercase_token_address",
+    "control": "next_highest_frozen_model_score_then_lowercase_token_address",
+    "maximumPairs": 200,
+    "maximumPairsPerEpoch": 1,
+    "tokenReuse": "exclude_a_token_from_all_later_selected_and_control_cases_after_its_first_use",
+    "selectionThreshold": null,
+    "stopRule": "first_200_valid_unique_pairs_or_exhaust_schedule",
+    "forbidOutcomeAwareReplacement": true
+  },
+  "executionReplay": {
+    "quoteAsset": "canonical_weth",
+    "fixedNotionalUsdE8": "2500000000",
+    "entryBlock": "decision_block_minus_1",
+    "exitBlock": "decision_block_plus_100",
+    "historicalBaseFeeMultiplier": 2,
+    "maximumHistoricalUsdPriceAgeSeconds": 21600,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_pair_with_reason"
+  },
+  "evaluation": {
+    "primary": "selected_absolute_after_gas_fixed_notional_return",
+    "secondary": "selected_minus_same_epoch_rank_two_control_after_gas_return",
+    "bootstrapIterations": 10000,
+    "bootstrapUnit": "connected_token_cluster",
+    "promotionCriteria": {
+      "selectedMeanAfterGasBpsGreaterThan": 0,
+      "selectedClusterLower95BpsGreaterThan": 0,
+      "selectedMedianAfterGasBpsGreaterThan": 0,
+      "selectedLeaveBestFiveOutMeanBpsGreaterThan": 0,
+      "matchedDeltaClusterLower95BpsGreaterThan": 0
+    }
+  },
+  "limitations": [
+    "The model is derived from one observed actor's development choices but cannot use actor identity at inference.",
+    "The activity index lacks as-of liquidity, holder risk, route quality, and fixed-notional executability; exact replay remains the gate.",
+    "A failed exogenous test cannot be retuned on the same return window and called confirmatory."
+  ]
+}

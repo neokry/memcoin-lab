@@ -1,0 +1,72 @@
+{
+  "horizonKey": "m5",
+  "minimumResolvedSamplesPerSplit": 25,
+  "selectionObjective": "bootstrap_lower_mean_net_return_bps",
+  "bootstrap": {
+    "samples": 20000,
+    "confidenceLevel": 0.992,
+    "seed": "robinhood-chain-research-v2-frozen-before-case-91-exits"
+  },
+  "policies": [
+    {
+      "id": "v2-m5-active-liquidity-safe",
+      "lookbackKey": "m5",
+      "maximumQuoteFlowRank": null,
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": null,
+      "requireLeader": false,
+      "allowedHolderStatuses": ["pass", "veto"],
+      "allowedLiquidityStatuses": ["pass"]
+    },
+    {
+      "id": "v2-m5-top50-positive-flow",
+      "lookbackKey": "m5",
+      "maximumQuoteFlowRank": 50,
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "requireLeader": false,
+      "allowedHolderStatuses": ["pass", "veto"],
+      "allowedLiquidityStatuses": ["pass"]
+    },
+    {
+      "id": "v2-m5-top25-positive-flow",
+      "lookbackKey": "m5",
+      "maximumQuoteFlowRank": 25,
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "requireLeader": false,
+      "allowedHolderStatuses": ["pass", "veto"],
+      "allowedLiquidityStatuses": ["pass"]
+    },
+    {
+      "id": "v2-m5-top10-positive-flow",
+      "lookbackKey": "m5",
+      "maximumQuoteFlowRank": 10,
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "requireLeader": false,
+      "allowedHolderStatuses": ["pass", "veto"],
+      "allowedLiquidityStatuses": ["pass"]
+    },
+    {
+      "id": "v2-m5-top25-buy60",
+      "lookbackKey": "m5",
+      "maximumQuoteFlowRank": 25,
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 6000,
+      "requireLeader": false,
+      "allowedHolderStatuses": ["pass", "veto"],
+      "allowedLiquidityStatuses": ["pass"]
+    },
+    {
+      "id": "v2-m15-top25-positive-flow",
+      "lookbackKey": "m15",
+      "maximumQuoteFlowRank": 25,
+      "minimumActivityCount": 1,
+      "minimumBuyFlowShareBps": 5000,
+      "requireLeader": false,
+      "allowedHolderStatuses": ["pass", "veto"],
+      "allowedLiquidityStatuses": ["pass"]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784032064984,
+  "status": "development_policy_grid_rejected_after_exact_after_cost_evaluation",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "parentFreeze": {
+    "path": "config/searcher-conditional-exit-exact-development-v1.2.json",
+    "sha256": "e2186ffade95c22dd6eda2a9f4787e78af5b4e45e8a67d3256ec3e9cad8b71fb"
+  },
+  "evaluation": {
+    "path": "data/research/searcher-conditional-exit-development-v1-evaluation.json",
+    "sha256": "867352caac2a28cac8a79e092e6e44933047482c3bcf9caccac159932d88b9c8",
+    "caseOutcomes": 248,
+    "pairOutcomes": 124,
+    "includedPairsPerPolicy": 31,
+    "excludedPairsPerPolicy": 0,
+    "passingPolicies": [],
+    "candidatePolicy": null,
+    "candidateReason": "no_policy_passed"
+  },
+  "decision": {
+    "laterDisjointReplayAllowed": false,
+    "prospectiveShadowAllowed": false,
+    "reason": "Every frozen state-dependent exit policy failed the preregistered tail-removal and clustered-bootstrap requirements. Positive means were driven by a small right tail rather than robust typical expectancy."
+  },
+  "verification": {
+    "fullRepositoryTestsPassed": 501,
+    "fullRepositoryTestsFailed": 0
+  },
+  "audit": {
+    "policyGridChangedAfterReturnComputation": false,
+    "laterDisjointPeriodQueried": false,
+    "walletOrPrivateKeyUsed": false,
+    "transactionBroadcast": false
+  }
+}

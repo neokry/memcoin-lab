@@ -1,0 +1,37 @@
+[Unit]
+Description=Robinhood Chain read-only prospective market collector
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/t7/Code/robinhood-memecoin-lab
+ExecStart=/usr/local/bin/node dist/src/cli.js watch
+Environment=MEMECOIN_DB_PATH=data/live/memecoin-lab.sqlite
+Environment=METRICS_PATH=data/live/metrics.prom
+Environment=POLL_INTERVAL_MS=20000
+Environment=HOT_POOL_INTERVAL_MS=20000
+Environment=WARM_POOL_INTERVAL_MS=300000
+Environment=COLD_POOL_INTERVAL_MS=3600000
+Environment=ARCHIVED_POOL_INTERVAL_MS=86400000
+Environment=ARCHIVE_AFTER_INACTIVE_OBSERVATIONS=6
+Environment=MAX_DUE_POOLS_PER_CYCLE=200
+Environment=STATE_RPC_CONCURRENCY=2
+Environment=STATE_POOL_DELAY_MS=150
+Environment=DISCOVERY_LOOKBACK_BLOCKS=20000
+Environment=DISCOVERY_CHUNK_BLOCKS=5000
+Environment=MIN_LIQUIDITY_USD=10000
+Environment=MAX_FDV_LIQUIDITY_RATIO=100
+Environment=SHADOW_FREEZE_PATH=
+Restart=on-failure
+RestartSec=30
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/mnt/t7/Code/robinhood-memecoin-lab/data/live
+
+[Install]
+WantedBy=default.target

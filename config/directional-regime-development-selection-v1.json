@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784042260000,
+  "status": "frozen_before_any_directional_regime_entry_exit_or_return_query",
+  "researchOnly": true,
+  "sources": {
+    "regimeDatabaseSha256": "78e9cf1f6b2f82e149c7c74eb8bbe0cdc95495239acf7e083ae859430d994c5d",
+    "regimeReportSha256": "c6be46d73ed927a167f3e9936a978f9ed374892b523e66e23000ea5a414f1511",
+    "gateCandidatesSha256": "3eb78d27f818c4c0469acdf90ef8a08ac7e40d9a0866f65bcf5d60fbf8641df1",
+    "featureConfigurationSha256": "a7ef3e9cc27db35efc8580155ca6e66580e84a6288c8ceec8ef23ddde1ccd027",
+    "featureBuilderSourceSha256": "a6abd25b0dae8f0ab8797bf66c83e31934e4c0f32142f7015e326a6b5f408c06",
+    "selectorSourceSha256": "59f84ebf76d070e3b7ec0cafac22a5f6962ee0e7da97413a7afa6f9c8c7b0460"
+  },
+  "chosenProfileId": "broad",
+  "expectedFeasibility": [
+    {
+      "id": "strict",
+      "gatePassingEpochs": 26,
+      "emittedPairs": 20
+    },
+    {
+      "id": "balanced",
+      "gatePassingEpochs": 109,
+      "emittedPairs": 58
+    },
+    {
+      "id": "broad",
+      "gatePassingEpochs": 215,
+      "emittedPairs": 96
+    }
+  ],
+  "expectedDevelopmentPairs": 96,
+  "disclosure": "Profile choice used only preregistered feature feasibility through block 7007392. No entry, exit, price outcome, return, PnL, wallet, or held-out feature count was queried."
+}

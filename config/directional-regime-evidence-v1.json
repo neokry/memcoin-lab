@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "status": "documentation_manifest_created_after_frozen_heldout_evaluation",
+  "purpose": "Verify the immutable files supporting the directional-regime held-out result. This manifest documents existing evidence and is not a preregistration.",
+  "claimBoundary": {
+    "historicalDirectionalEdgeSupported": true,
+    "productionProfitabilityProven": false,
+    "liveExecutionValidated": false
+  },
+  "files": [
+    {
+      "role": "feature_policy",
+      "path": "config/directional-market-regime-features-v1.json",
+      "sha256": "a7ef3e9cc27db35efc8580155ca6e66580e84a6288c8ceec8ef23ddde1ccd027"
+    },
+    {
+      "role": "gate_candidates",
+      "path": "config/directional-regime-gate-candidates-v1.json",
+      "sha256": "3eb78d27f818c4c0469acdf90ef8a08ac7e40d9a0866f65bcf5d60fbf8641df1"
+    },
+    {
+      "role": "risk_veto_policy",
+      "path": "config/directional-regime-risk-veto-study-v1.json",
+      "sha256": "969256d6ec371fa379001541f8ce598571445fecd8c292c976ec80ab8fd51b61"
+    },
+    {
+      "role": "risk_veto_selection",
+      "path": "data/research/directional-regime-risk-veto-selection-v1.json",
+      "sha256": "35af5dde1582bb751f5dfd05ddbb9f51093ade884db8d8d1f73f39cb6f94e2b5"
+    },
+    {
+      "role": "risk_veto_validation",
+      "path": "data/research/directional-regime-risk-veto-validation-v1.json",
+      "sha256": "5d3b475617af5be41e8e523e8a9645a610b04d87bb4baeb73dd2027da5d34be2"
+    },
+    {
+      "role": "heldout_policy",
+      "path": "config/directional-regime-heldout-policy-v1.json",
+      "sha256": "5dfd5a51d8559ea35b7ffbdacb924d0dd101e36bbb76aa928e87190c0455582f"
+    },
+    {
+      "role": "heldout_exact_policy",
+      "path": "config/directional-regime-heldout-exact-policy-v1.json",
+      "sha256": "f0fafc110350d3fc8b0ee65adda4ef791a4a041996a91e8c699e5c627f05394d"
+    },
+    {
+      "role": "heldout_selection",
+      "path": "data/research/directional-regime-heldout-selection-v1.json",
+      "sha256": "e273aa311a5b90545d40de350f5a0708b02406f26e77043dd65a5e51ef0de004"
+    },
+    {
+      "role": "entry_manifest",
+      "path": "data/research/directional-regime-heldout-entry-manifest-v1.json",
+      "sha256": "ff215989fe4adaaf791837a54a8c81c115c106affdb1085c241a22e2b0339c0c"
+    },
+    {
+      "role": "entry_attribution",
+      "path": "data/research/directional-regime-heldout-entry-attribution-v1.json",
+      "sha256": "d20f15e193a3d88c847c90e24e32bd66c327648e6857e5fa46aca82420e7b22f"
+    },
+    {
+      "role": "entry_results",
+      "path": "data/research/directional-regime-heldout-entry-results-v1.json",
+      "sha256": "a6d3025671424433d045866540faa285266d2d6affec6ccd1e3667407485c4da"
+    },
+    {
+      "role": "entry_eligibility",
+      "path": "data/research/directional-regime-heldout-eligibility-v1.json",
+      "sha256": "8779ac1abee1233ada10d271740baa6c13a34da46616cde9b334ab261a553bc6"
+    },
+    {
+      "role": "exit_manifest",
+      "path": "data/research/directional-regime-heldout-exit-manifest-v1.json",
+      "sha256": "0b83a7b3caee40ae226c3b933ab07d6b204a49711da5552e3bd80ad6cc8fe082"
+    },
+    {
+      "role": "exit_results",
+      "path": "data/research/directional-regime-heldout-exit-results-v1.json",
+      "sha256": "5734a5bbe83b110bb0f82f42c26fd2022200260783f07fb7d892e3134aee304b"
+    },
+    {
+      "role": "block_fees",
+      "path": "data/research/directional-regime-heldout-block-fees-v1.json",
+      "sha256": "a09c6ddaac66b2e243d3e66650345fa25a74e97ff2542d1e4833a72dd27d91fd"
+    },
+    {
+      "role": "evaluation_freeze",
+      "path": "config/directional-regime-heldout-evaluation-implementation-v1.json",
+      "sha256": "439e874591c51c9996a15614f9c027111d53a0b57bce49941a4bfaca497657d9"
+    },
+    {
+      "role": "evaluator_source",
+      "path": "src/research/evaluate-directional-regime-heldout.ts",
+      "sha256": "afcd334a7266e49f295a86fe84495ab4a9d869e2676089b0f0382008674c019b"
+    },
+    {
+      "role": "heldout_evaluation",
+      "path": "data/research/directional-regime-heldout-evaluation-v1.json",
+      "sha256": "7e7b7984f59e6ee8e50a37d0d967097506d921ed7477d5bba69487355671f601"
+    }
+  ],
+  "expectedEvaluation": {
+    "verdict": "heldout_pass_to_prospective_paper",
+    "selectedPairs": 43,
+    "resolvedSignals": 43,
+    "fixedNotionalCapitalReturnBps": 408,
+    "exactWethCapitalReturnBps": 409,
+    "bootstrap95FixedNotionalReturnBps": [47, 784],
+    "bootstrapProbabilityPositiveBps": 9849,
+    "chronologicalSegmentReturnBps": [977, 132, 136],
+    "leaveBestFiveOutReturnBps": 114,
+    "maximumPeakToTroughDrawdownBps": 199,
+    "productionProfitabilityProven": false
+  }
+}

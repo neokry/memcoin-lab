@@ -1,0 +1,15 @@
+[Unit]
+Description=Validate Robinhood memecoin confirmatory collection continuity
+After=memecoin-lab-collector.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/openclaw/Code/memecoin-lab
+ExecStart=/usr/bin/node /home/openclaw/Code/memecoin-lab/ops/confirmatory-health.mjs
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/openclaw/Code/memecoin-lab/data
+RestrictSUIDSGID=true
+LockPersonality=true

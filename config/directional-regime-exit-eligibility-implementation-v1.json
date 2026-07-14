@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784044300000,
+  "status": "frozen_after_two_case_infrastructure_smoke_before_full_entry_results",
+  "builderSourcePath": "src/research/build-directional-regime-exits.ts",
+  "builderSourceSha256": "23afd9c8924e66cf8ca29ff9ee548bae30e8349631f7c1587f2fc33d4262dbad",
+  "entryManifestSha256": "a8b84db28d7d474c724d7fa6ed508746720ef455614aeddacb8d4ac5fb0163e5",
+  "attributionSha256": "19951dbbe47f4aba445334e20aecaf037777e7ccd14ddfd902f3b6325f239bfc",
+  "exitPlanSha256": "c31e7d3d05eca58c1087f0fbff819ec328d6dfc924fa3547d933d9e3d4db45af",
+  "policySha256": "abee176d9651fd8a6af1395fd3465c33f501997edfc2d1b2224ded2cb5360f0c",
+  "expectedCases": 192,
+  "fullEntryResultsReadBeforeFreeze": false,
+  "infrastructureSmokeCasesReadBeforeFreeze": 2,
+  "rule": "Independently emit an exit only for a complete immediate buy/sell replay with positive acquisition and round-trip loss at or below 300 bps. Classify deterministic market failures as causal no-trade and setup/deployment failures as measurement failures."
+}

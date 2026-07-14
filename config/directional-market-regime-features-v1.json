@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "source": {
+    "activityDatabaseSha256": "46f1d1828f802dc7290382a46e36b7137a3be3e78446e847c9708459284ab113",
+    "activityWalSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "schedule": {
+    "startBlock": 6249292,
+    "endBlock": 7354492,
+    "cadenceBlocks": 100
+  },
+  "windows": {
+    "shortBlocks": 600,
+    "baselineBlocks": 2400
+  },
+  "universe": {
+    "maximumLaunchAgeBlocks": 9000,
+    "topMembersPerEpoch": 10
+  }
+}

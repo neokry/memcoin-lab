@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784047620685,
+  "status": "frozen_before_any_heldout_feature_feasibility_or_outcome_read",
+  "purpose": "One-shot embargoed evaluation of the actor-independent broad leader rule with the internally selected V3 veto.",
+  "sources": {
+    "regimeDatabasePath": "data/research/directional-market-regimes-v1.sqlite",
+    "regimeDatabaseSha256": "78e9cf1f6b2f82e149c7c74eb8bbe0cdc95495239acf7e083ae859430d994c5d",
+    "regimeReportPath": "data/research/directional-market-regimes-v1-report.json",
+    "regimeReportSha256": "c6be46d73ed927a167f3e9936a978f9ed374892b523e66e23000ea5a414f1511",
+    "gateCandidatesPath": "config/directional-regime-gate-candidates-v1.json",
+    "gateCandidatesSha256": "3eb78d27f818c4c0469acdf90ef8a08ac7e40d9a0866f65bcf5d60fbf8641df1",
+    "developmentAttributionPath": "data/research/directional-regime-development-entry-attribution-v1.1.json",
+    "developmentAttributionSha256": "19951dbbe47f4aba445334e20aecaf037777e7ccd14ddfd902f3b6325f239bfc",
+    "riskVetoSelectionPath": "data/research/directional-regime-risk-veto-selection-v1.json",
+    "riskVetoSelectionSha256": "35af5dde1582bb751f5dfd05ddbb9f51093ade884db8d8d1f73f39cb6f94e2b5",
+    "riskVetoValidationPath": "data/research/directional-regime-risk-veto-validation-v1.json",
+    "riskVetoValidationSha256": "5d3b475617af5be41e8e523e8a9645a610b04d87bb4baeb73dd2027da5d34be2"
+  },
+  "chronology": {
+    "developmentEndBlock": 7007392,
+    "embargoBlocks": 500,
+    "firstHeldOutDecisionBlock": 7007893,
+    "lastHeldOutDecisionBlock": 7354492,
+    "featureCutoff": "strictly_before_decision_block",
+    "entryBlockOffset": 0,
+    "exitBlockOffset": 150,
+    "heldOutFeaturesInspectedBeforeFreeze": false,
+    "heldOutOutcomesInspectedBeforeFreeze": false
+  },
+  "selection": {
+    "gateProfileId": "broad",
+    "signalOriginalRank": 1,
+    "controlOriginalRank": 2,
+    "signalAmmVersion": "v3",
+    "controlAmmVersionUnrestricted": true,
+    "minimumDecisionSpacingBlocks": 500,
+    "maximumSignals": 50,
+    "minimumSignalsForValidHeldOutTest": 30,
+    "maximumSignalsPerEpoch": 1,
+    "permanentDevelopmentAndHeldOutTokenReuseBan": true,
+    "skipEpochWhenSignalOrControlTokenWasPreviouslyUsed": true,
+    "forbidRankFallthrough": true,
+    "forbidThresholdInterpolation": true,
+    "ordering": "decision_block_ascending",
+    "selectionOutcomeIndependent": true
+  },
+  "execution": {
+    "notionalUsdE8": "2500000000",
+    "quoteAsset": "WETH",
+    "causalChainlinkSizingBlock": "decision_block_minus_1",
+    "maximumCausalPriceAgeSeconds": 86400,
+    "maximumBlockTimeSampleLagBlocks": 25,
+    "maximumImmediateRoundTripLossBps": 300,
+    "entryEligibility": "complete_immediate_roundtrip_with_loss_at_most_300_bps",
+    "marketEntryFailure": "causal_no_trade",
+    "measurementEntryFailure": "excluded_and_reported",
+    "marketExitFailure": "zero_proceeds_plus_attempted_gas",
+    "measurementExitFailure": "excluded_and_reported",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "entryGasStages": [
+      "approve_quote",
+      "buy"
+    ],
+    "exitGasStages": [
+      "approve_token",
+      "sell"
+    ]
+  },
+  "evaluation": {
+    "aggregateOnlyNoPerCaseReturns": true,
+    "minimumResolvedSignals": 25,
+    "maximumMeasurementFailureRateBps": 500,
+    "bootstrapIterations": 10000,
+    "bootstrapSeed": "directional-regime-heldout-v1",
+    "minimumBootstrapProbabilityPositiveBps": 8500,
+    "requireFixedNotionalCapitalReturnPositive": true,
+    "requireExactWethCapitalReturnPositive": true,
+    "chronologicalSegments": 3,
+    "minimumPositiveChronologicalSegments": 2,
+    "bankrollNotionals": 20,
+    "maximumPeakToTroughDrawdownBps": 2000,
+    "requireEndingBankrollAboveInitial": true,
+    "pairedControlComparisonIsSecondary": true,
+    "medianReturnIsDiagnostic": true,
+    "leaveBestOneFiveAndTopDecileAreDiagnostic": true,
+    "largestWinnerContributionIsDiagnostic": true,
+    "losingStreakIsDiagnostic": true,
+    "oneShotVerdicts": [
+      "heldout_pass_to_prospective_paper",
+      "heldout_fail_retire_rule",
+      "heldout_insufficient_sample"
+    ]
+  },
+  "promotionBoundary": {
+    "heldoutPassDoesNotProveProductionProfitability": true,
+    "prospectivePaperValidationRequired": true,
+    "latencyAndHigherGasStressRequiredBeforeAnyCapitalDecision": true,
+    "walletSigningOrderConstructionBroadcastingAndAutomatedTradingForbidden": true
+  }
+}

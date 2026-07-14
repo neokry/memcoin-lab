@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784044000000,
+  "status": "preregistered_before_any_directional_regime_entry_exit_or_return_query",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only chain access and isolated historical Anvil fork simulation only. No wallet connection, user private key, live order construction, live signing, transaction broadcasting, automated trading, or live execution.",
+  "hypothesis": "A persistent, accelerating, buy-dominant fresh-launch WETH-flow leader has positive absolute fixed-USD after-cost expectancy when exact depth and sellability simulation is used as a causal abstention gate.",
+  "amendment": {
+    "supersedesForExecution": "config/directional-regime-exact-development-policy-v1.json",
+    "reason": "The frozen onchain ETH/USD feed is deviation-triggered and only 10 of 96 development epochs satisfy the original one-hour age cap. The longest causal age is 67047 seconds and spans a 52 bps answer move. A fixed whole-day cap is preregistered before any exact replay or return result is read.",
+    "pricingFeasibilityPath": "config/directional-regime-pricing-feasibility-v1.json",
+    "pricingFeasibilitySha256": "1626c781283663e7a568c681c702e52af642481f2bcc1e638d0232014bb03417",
+    "resultOrOutcomeArtifactsReadBeforeAmendment": false,
+    "changedFields": [
+      "generatedAt",
+      "sizing.maximumPriceAgeSeconds"
+    ]
+  },
+  "sources": {
+    "developmentSelectionPath": "data/research/directional-regime-development-selection-v1.json",
+    "developmentSelectionSha256": "d4f20572c324174b1aa28e8bd0fab4e97136dd7ea11c52ec3ccff5b797cab5bf",
+    "developmentSelectionFreezePath": "config/directional-regime-development-selection-v1.json",
+    "developmentSelectionFreezeSha256": "6f0d79f30b751c5c2ab043a940dc17fe120d46f9114b33f5573e86c129d38f07",
+    "gateCandidatesPath": "config/directional-regime-gate-candidates-v1.json",
+    "gateCandidatesSha256": "3eb78d27f818c4c0469acdf90ef8a08ac7e40d9a0866f65bcf5d60fbf8641df1",
+    "poolRegistryPath": "data/research/directional-pool-registry-freeze-v1.json",
+    "poolRegistrySha256": "11238870412ec7d96a2001a07efaedb20a639c763789f4f6d205d442dd29fd75",
+    "blockTimesDatabasePath": "data/research/directional-block-times-freeze-v1.sqlite",
+    "blockTimesDatabaseSha256": "de993455fc211c9b0b1a6f466bde597aa4f4493d9cbff00c1b77f7a5ca5d4e69",
+    "pricingDatabasePath": "data/research/directional-pricing-freeze-v1.sqlite",
+    "pricingDatabaseSha256": "3bebd7a86984e02cb314512107b673ad98b8b8936329b62e909cd84c4b27d951"
+  },
+  "sizing": {
+    "quoteAsset": "canonical_WETH",
+    "fixedNotionalUsdE8": "2500000000",
+    "maximumPriceAgeSeconds": 86400,
+    "maximumTimestampSampleLagBlocks": 25,
+    "timestampLookup": "first_indexed_block_at_or_after_feature_cutoff",
+    "priceLookup": "latest_chainlink_round_not_after_feature_cutoff_or_conservative_timestamp",
+    "conversion": "floor_usd_e8_times_1e18_div_chainlink_answer_e8"
+  },
+  "entry": {
+    "featureCutoff": "decision_block_minus_1",
+    "forkBlock": "decision_block",
+    "maximumImmediateRoundTripLossBps": 300,
+    "simulationAbstention": "A case is eligible only when the isolated decision-block buy and immediate full sell both complete with positive output and round-trip loss no greater than 300 bps.",
+    "failedOrDeepEntryTreatment": "causal_no_trade_veto",
+    "pairAccounting": "Signal and control eligibility are measured independently for absolute returns; paired-delta inference requires both members eligible."
+  },
+  "exit": {
+    "primaryHorizonBlocks": 150,
+    "inventory": "full_acquired_token_amount",
+    "marketFailureTreatment": "zero_proceeds_plus_attempted_gas",
+    "missingExitTreatment": "total_loss_plus_any_measured_gas",
+    "infrastructureOrMeasurementFailureTreatment": "exclude_case_and_its_pair_from_paired_inference_but_count_missingness_explicitly"
+  },
+  "costs": {
+    "historicalBaseFeeMultiplierBps": 20000,
+    "includeEntryGas": true,
+    "includeExitGas": true,
+    "includeApprovalGas": true,
+    "excludeLocalFundingMutationGas": true,
+    "returnDenomination": "historical_USD_sized_WETH_after_exact_gas"
+  },
+  "developmentEvaluation": {
+    "minimumEligibleSignalCases": 50,
+    "bootstrapIterations": 10000,
+    "bootstrapUnit": "token_connected_pair_cluster",
+    "primary": "signal_absolute_after_gas_capital_return",
+    "secondary": "signal_minus_same_epoch_rank_two_control_after_gas_return",
+    "promotionCriteria": {
+      "signalCapitalReturnBpsGreaterThan": 0,
+      "signalMedianReturnBpsGreaterThan": 0,
+      "signalClusterBootstrapLower95BpsGreaterThan": 0,
+      "signalLeaveBestFiveOutReturnBpsGreaterThan": 0,
+      "signalEarlyHalfMedianReturnBpsAtLeast": 0,
+      "signalLateHalfMedianReturnBpsAtLeast": 0,
+      "pairedDeltaClusterBootstrapLower95BpsGreaterThan": 0
+    },
+    "failureRule": "Failure of any criterion retires this frozen rule. Development thresholds, sizing, entry gate, or exit cannot be tuned to rescue it."
+  },
+  "conditionalFollowups": {
+    "runOnlyIfPrimaryDevelopmentPasses": true,
+    "additionalObservationLatencyBlocks": 10,
+    "higherGasMultiplierBps": 30000,
+    "riskEvidence": "Build fail-closed holder, token-control, liquidity-control, and removal-risk evidence before any held-out return query.",
+    "heldOutPolicy": "A separate implementation-bound freeze must exclude every development signal and control token, preserve the 500-block embargo, and read the held-out interval once."
+  }
+}

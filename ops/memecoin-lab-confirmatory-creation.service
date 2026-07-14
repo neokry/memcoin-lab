@@ -1,0 +1,17 @@
+[Unit]
+Description=Refresh and validate confirmatory decision-time inputs
+After=network-online.target memecoin-lab-collector.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/openclaw/Code/memecoin-lab
+ExecStart=/home/openclaw/Code/memecoin-lab/ops/prepare-confirmatory-inputs.sh
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/openclaw/Code/memecoin-lab/data
+RestrictSUIDSGID=true
+LockPersonality=true

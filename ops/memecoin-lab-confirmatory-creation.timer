@@ -1,0 +1,12 @@
+[Unit]
+Description=Refresh confirmatory contract-creation provenance hourly
+
+[Timer]
+OnBootSec=10min
+OnUnitActiveSec=1h
+AccuracySec=2min
+Persistent=true
+Unit=memecoin-lab-confirmatory-creation.service
+
+[Install]
+WantedBy=timers.target

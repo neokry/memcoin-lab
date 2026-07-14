@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784019438149,
+  "status": "frozen_after_delayed_entry_replay_and_before_any_v2_exit_replay",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only isolated historical forks only. No wallet connections, private keys, signing against live networks, order construction, transaction broadcasting, automated trading, or live execution.",
+  "amends": {
+    "path": "config/searcher-public-gated-exact-replay-freeze-v2.1.json",
+    "sha256": "554ec4c86475aee4002221a960300865ff3ff4f591b6fc1f42b58e34a311fae3",
+    "scope": "Exit-builder block-offset validation only. The entry cohort, prices, sizing, entry results, frozen exit blocks, failure accounting, costs, evaluator, and promotion criteria are unchanged.",
+    "reason": "The prior exit builder supported only the legacy causal-cutoff entry block even though V2.1 had frozen delayed entry at causal cutoff plus one. The generalized validator preserves the actual replayed entry block and the already-frozen decision-plus-100 exit block. It was tested and frozen before any V2 exit replay or B100 return observation."
+  },
+  "delayedPrimaryEntryEvidence": {
+    "entryBlockOffset": 1,
+    "entryManifestPath": "data/oracle/searcher-public-gated-v2-delayed-entry.json",
+    "entryManifestSha256": "3b33bed20dd7dd7b287937fdac3a1b211b306aa91152c1289de4e8f41d390f8f",
+    "entryReportPath": "data/oracle/searcher-public-gated-v2-delayed-entry-report.json",
+    "entryReportSha256": "66c80868d3bdb0a420144f15824cc76101598cd83f93099c61d680b9d59d4706",
+    "entryStatusCounts": {
+      "complete": 205,
+      "buy_reverted": 1,
+      "measurementFailures": 0
+    },
+    "failedEntryAccounting": "total_loss_without_exit_case",
+    "b100ReturnsObservedBeforeFreeze": false
+  },
+  "frozenJoinInputs": {
+    "attributionPath": "data/oracle/searcher-public-gated-v2-delayed-attribution.json",
+    "attributionSha256": "2cccacf27e18c0bd9d7960e104e3714ac0fc5364bfe4b6c424676554cf27ac6b",
+    "exitPlanPath": "data/research/searcher-public-gated-v2-delayed-exit-plan.json",
+    "exitPlanSha256": "dbbc420060e18c6cb1fa084a0a2fbe632e79b9a1084557ae008760ffee91e7ce"
+  },
+  "frozenExitReplay": {
+    "exitManifestPath": "data/oracle/searcher-public-gated-v2-delayed-exits.json",
+    "exitManifestSha256": "0bf799f13c59fe9e31215a5a545e79a1d3a3f8d4a57d94fc32443e9074c44d68",
+    "timestampedExitManifestPath": "data/oracle/searcher-public-gated-v2-delayed-exits-timestamped.json",
+    "timestampedExitManifestSha256": "d71ff703bec008e0ddf8f1e9a6f12f5c5cf3f9772391bf9cad41882975464819",
+    "sourcePairs": 103,
+    "fullyEmittedPairs": 102,
+    "partiallyEmittedPairs": 1,
+    "emittedExitCases": 205,
+    "uniqueExitBlocks": 103,
+    "exitForkBlock": "original_decision_block_plus_100"
+  },
+  "implementation": {
+    "exitBuilderPath": "src/research/build-searcher-oracle-exits.ts",
+    "exitBuilderSha256": "2203eb68529793967a00db17ea1a381eca0e62b7d885bf338facd30845ea4d0b",
+    "exitTimestampIndexerPath": "src/research/index-searcher-exit-timestamps.ts",
+    "exitTimestampIndexerSha256": "a268dbad8efce5b4eeb133af75c3b10b9d131a7e0c0c33d4ce8414c2468b6b29",
+    "exitRunnerPath": "src/oracle/run-exits.ts",
+    "exitRunnerSha256": "88c2f2455596725bcf987609578e04ced89e4fe98564c0a73c99cd32f18c76ac",
+    "evaluatorPath": "src/research/evaluate-searcher-oracle-replay.ts",
+    "evaluatorSha256": "6cce9113e9426c51a1bce3d184a6ef82eabcb2d63dc50ec5ce178d9450645e2b"
+  },
+  "unchangedEvaluationPolicy": {
+    "notionalUsdE8": "2500000000",
+    "maximumHistoricalPriceAgeSeconds": 21600,
+    "historicalBaseFeeMultiplierBps": 20000,
+    "bootstrapIterations": 10000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair",
+    "promotionCriteriaSource": "config/searcher-public-gated-evaluation-v2.json"
+  }
+}

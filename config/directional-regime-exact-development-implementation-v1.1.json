@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784044100000,
+  "status": "frozen_before_directional_exact_replay",
+  "builderSourcePath": "src/research/build-directional-regime-oracle-cases.ts",
+  "builderSourceSha256": "7ea1cb5c3c952cade5d1f2198fd66a0c010bdcc679ac8fad902806cf568ff87e",
+  "policyPath": "config/directional-regime-exact-development-policy-v1.1.json",
+  "policySha256": "abee176d9651fd8a6af1395fd3465c33f501997edfc2d1b2224ded2cb5360f0c",
+  "expectedPairIdentitySha256": "cfb7c98702f08459c3b37ef413b1a62c35d176ffeac0a05c190f2e7f51078432",
+  "expectedPairs": 96,
+  "expectedCases": 192,
+  "outcomeArtifactsReadBeforeFreeze": false,
+  "safetyBoundary": "Read-only public data and isolated historical Anvil fork simulation only. No live wallet, private key, signing, broadcasting, order construction, or automated trading."
+}

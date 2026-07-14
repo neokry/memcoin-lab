@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784047905173,
+  "status": "frozen_before_heldout_feature_selection",
+  "policyPath": "config/directional-regime-heldout-policy-v1.json",
+  "policySha256": "5dfd5a51d8559ea35b7ffbdacb924d0dd101e36bbb76aa928e87190c0455582f",
+  "selectorSourcePath": "src/research/select-directional-regime-heldout.ts",
+  "selectorSourceSha256": "eb13575ec330830767f5f37c56dc7e8de437356c6a2decf67488321e46601aae",
+  "heldoutFeatureSelectionRunBeforeFreeze": false,
+  "syntheticTestsPassed": 4
+}

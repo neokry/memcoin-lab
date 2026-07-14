@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784044500000,
+  "status": "frozen_after_entry_eligibility_before_exit_results",
+  "builderSourcePath": "src/research/evaluate-directional-regime-development.ts",
+  "builderSourceSha256": "aff711124d9aceea4a36342b51554b80d83f31b524ee2e376ea2729c54cc8c3e",
+  "policySha256": "abee176d9651fd8a6af1395fd3465c33f501997edfc2d1b2224ded2cb5360f0c",
+  "entryManifestSha256": "a8b84db28d7d474c724d7fa6ed508746720ef455614aeddacb8d4ac5fb0163e5",
+  "attributionSha256": "19951dbbe47f4aba445334e20aecaf037777e7ccd14ddfd902f3b6325f239bfc",
+  "eligibilitySha256": "07c58abfa4af207cd6a22dabee8009de5140ed3d98f797eaf49187c3f4824f0d",
+  "exitManifestSha256": "aedd692693bdf2b29b37d2c3b708b379a5f6cf3fe968916afa87a2a791efe0f8",
+  "expectedEligibleSignals": 96,
+  "expectedEligibleControls": 92,
+  "gasMultiplierBps": 20000,
+  "bootstrapIterations": 10000,
+  "bootstrapSeed": "directional-regime-development-pair-cluster-v1",
+  "fullExitResultsReadBeforeFreeze": false,
+  "criteria": [
+    "minimum_resolved_signal_cases_50",
+    "positive_signal_capital_return",
+    "positive_signal_median_return",
+    "positive_signal_pair_cluster_bootstrap_lower_95",
+    "positive_signal_leave_best_five_out_capital_return",
+    "nonnegative_signal_early_half_median",
+    "nonnegative_signal_late_half_median",
+    "positive_paired_delta_pair_cluster_bootstrap_lower_95"
+  ]
+}

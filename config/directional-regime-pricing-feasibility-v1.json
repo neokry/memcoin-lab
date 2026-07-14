@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784043900000,
+  "status": "feature_and_pricing_feasibility_only_before_any_exact_replay_or_return_query",
+  "sources": {
+    "developmentSelectionPath": "data/research/directional-regime-development-selection-v1.json",
+    "developmentSelectionSha256": "d4f20572c324174b1aa28e8bd0fab4e97136dd7ea11c52ec3ccff5b797cab5bf",
+    "blockTimesDatabasePath": "data/research/directional-block-times-freeze-v1.sqlite",
+    "blockTimesDatabaseSha256": "de993455fc211c9b0b1a6f466bde597aa4f4493d9cbff00c1b77f7a5ca5d4e69",
+    "pricingDatabasePath": "data/research/directional-pricing-freeze-v1.sqlite",
+    "pricingDatabaseSha256": "3bebd7a86984e02cb314512107b673ad98b8b8936329b62e909cd84c4b27d951",
+    "originalExactPolicyPath": "config/directional-regime-exact-development-policy-v1.json",
+    "originalExactPolicySha256": "1ba8d2f412d89219735b58ad12ae501b32d4413f283b92b4bfe0fe7c5a98de65"
+  },
+  "method": {
+    "timestampLookup": "first_indexed_block_at_or_after_feature_cutoff",
+    "priceLookup": "latest_chainlink_round_not_after_feature_cutoff_or_conservative_timestamp",
+    "resultOrOutcomeArtifactsRead": false
+  },
+  "result": {
+    "developmentPairs": 96,
+    "maximumTimestampSampleLagBlocksObserved": 9,
+    "pairsWithin3600Seconds": 10,
+    "pairsBeyond3600Seconds": 86,
+    "maximumCausalPriceAgeSecondsObserved": 67047,
+    "longestGapPreviousAnswerE8": "179511473514",
+    "longestGapNextAnswerE8": "180448816000",
+    "absoluteAnswerMoveBps": 52
+  },
+  "conclusion": "The one-hour policy is infeasible because this deviation-triggered feed can remain unchanged much longer than one hour. Preserve v1 as failed before replay and preregister a separate whole-day maximum age while all return and exact execution outcomes remain unread."
+}

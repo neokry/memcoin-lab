@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784023127535,
+  "status": "frozen_before_any_v3_anvil_entry_exit_or_return_replay",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only isolated historical forks only. No wallet connections, private keys, signing against live networks, order construction, transaction broadcasting, automated trading, or live execution.",
+  "preregistration": {
+    "path": "config/searcher-established-attention-evaluation-v3.json",
+    "sha256": "4a44095b73e0b2e5d9bfc63d7007eeea59c210d0f4b2de9ee53bfb4eb2a5d56f"
+  },
+  "cohort": {
+    "baseManifestPath": "data/research/searcher-established-attention-replay-v3.json",
+    "baseManifestSha256": "427712a65b2f89d522ec780c3063bbfbd53c2724dd50fc492705e0ef786bb0d9",
+    "selectionReportPath": "data/research/searcher-established-attention-selection-v3-report.json",
+    "selectionReportSha256": "6c6f7414f208c11025f78787d4b0b6bec04d2ffbfcbe1b24c0c0217c994176f7",
+    "nativeExitPlanPath": "data/research/searcher-established-attention-exit-plan-v3.json",
+    "nativeExitPlanSha256": "243b1b5ece15f2954bb1caf193c4fd75482128888af545b103ed6e6b55518155",
+    "validatedExitPlanPath": "data/research/searcher-established-attention-v3-validated-exit-plan.json",
+    "validatedExitPlanSha256": "cff1d7245de79bdc93514bb4f0fa64e1334337dc3009a1e60aaa3ba67ea29bec",
+    "pairs": 200,
+    "cases": 400,
+    "uniqueTokens": 400,
+    "firstDecisionBlock": 6791092,
+    "lastDecisionBlock": 7007392,
+    "exitPlanCases": 800,
+    "replacementPolicy": "none",
+    "rankFallthrough": "forbidden"
+  },
+  "immutableSources": {
+    "exogenousEpochDatabasePath": "data/research/searcher-exogenous-epochs-v1.sqlite",
+    "exogenousEpochDatabaseSha256": "f5d5f95e092a06b7b16feba1f225f63b43a20d45c6b8093ddb9147474fc87451",
+    "frozenModelPath": "data/research/searcher-public-ranker-5eb1-development-v1.json",
+    "frozenModelSha256": "3360f9046e3256776f8bbac0dc0890b56788c0bbf9668e3695e97524a5a7c5f7",
+    "poolRegistryPath": "data/history/full/pools.json",
+    "poolRegistrySha256": "da8e28fb0118aa669b6312e6aef816745deac6810ec268dedb26c8966e4a8c4b"
+  },
+  "exactInputs": {
+    "entryManifestPath": "data/oracle/searcher-established-attention-v3-entry.json",
+    "entryManifestSha256": "72a1aea66096ef4403382144b3112072856c3d891b2af56013325503c3c6b160",
+    "attributionPath": "data/oracle/searcher-established-attention-v3-attribution.json",
+    "attributionSha256": "da82b899623b6797cd77855d57daf35a563b2212c497015dd44469caa9f9c5c2"
+  },
+  "executionPolicy": {
+    "fixedQuoteNotionalRaw": "14000000000000000",
+    "quoteAsset": "canonical_WETH",
+    "entryForkBlock": "decision_block",
+    "primaryExitForkBlock": "decision_block_plus_100",
+    "diagnosticExitForkBlock": "decision_block_plus_150",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "bootstrapIterations": 10000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair_at_that_horizon",
+    "returnDenomination": "canonical_WETH_after_exact_gas",
+    "b100PromotionEligible": true,
+    "b150PromotionEligible": false
+  },
+  "implementation": {
+    "selectorPath": "src/research/select-searcher-established-attention-replay.ts",
+    "selectorSha256": "9574a05e1f89c5bdc41ab910330b513043f65d855c02aaafa26a73c17422a313",
+    "oracleAdapterPath": "src/research/build-searcher-established-attention-oracle-cases.ts",
+    "oracleAdapterSha256": "a789bbc97d4569d3e119f88c6185c07abc4257649887ffef987220362eec9080",
+    "entryRunnerPath": "src/oracle/run.ts",
+    "entryRunnerSha256": "2ca525726ad529696c60ed12c45749bf990a9539e11fb2299b35138f9ba2a1c7",
+    "roundTripPath": "src/oracle/roundtrip.ts",
+    "roundTripSha256": "c06f28edd005c1acabbee804ed286837231ddbff2b5229ce0f798de4fd890ecb",
+    "exitBuilderPath": "src/research/build-searcher-oracle-exits.ts",
+    "exitBuilderSha256": "2203eb68529793967a00db17ea1a381eca0e62b7d885bf338facd30845ea4d0b",
+    "exitTimestampIndexerPath": "src/research/index-searcher-exit-timestamps.ts",
+    "exitTimestampIndexerSha256": "a268dbad8efce5b4eeb133af75c3b10b9d131a7e0c0c33d4ce8414c2468b6b29",
+    "exitRunnerPath": "src/oracle/run-exits.ts",
+    "exitRunnerSha256": "88c2f2455596725bcf987609578e04ced89e4fe98564c0a73c99cd32f18c76ac",
+    "blockFeeIndexerPath": "src/oracle/index-block-fees.ts",
+    "blockFeeIndexerSha256": "21cbc7af8d674d5ed69004c26eae048682633fde64ce538e74003f546047d584",
+    "nativeQuoteEvaluatorPath": "src/research/evaluate-searcher-quote-replay.ts",
+    "nativeQuoteEvaluatorSha256": "05490bdf83018120682dd00f9f05bf6f688b0818253c8fd94d7105d701e7fcf2"
+  },
+  "promotionRule": "Only the preregistered B100 absolute and matched criteria may promote V3. B150 is descriptive and cannot rescue a failed B100 result. Any hash or cohort-membership change invalidates this freeze."
+}

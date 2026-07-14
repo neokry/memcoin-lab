@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784018175000,
+  "status": "frozen_before_priced_entry_manifest_construction_or_any_v2_exact_replay",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only historical research only. No wallet connections, private keys, signing, order construction, transaction broadcasting, automated trading, or live execution.",
+  "cohort": {
+    "preregistrationPath": "config/searcher-public-gated-evaluation-v2.json",
+    "preregistrationSha256": "e77f2d788751115739d71a6f4c773b0a881ca0704a5979a6d1d6860e0a27cb56",
+    "manifestPath": "data/research/searcher-public-gated-replay-v2.json",
+    "manifestSha256": "7596fb4b1ae8d6f29742d049142deab8ca270b748430b354e1a8c562f09bfa92",
+    "selectionReportPath": "data/research/searcher-public-gated-selection-v2-report.json",
+    "selectionReportSha256": "f4725ad50d5f09c4ce07f49ccf8a5117a0836ab9592cfc160ba1dde2d4bcae5c",
+    "pairs": 150,
+    "cases": 300,
+    "uniqueTokens": 300,
+    "firstDecisionBlock": 6319692,
+    "lastDecisionBlock": 6790392
+  },
+  "immutableDataSources": {
+    "poolRegistryPath": "data/history/full/pools.json",
+    "poolRegistrySha256": "da8e28fb0118aa669b6312e6aef816745deac6810ec268dedb26c8966e4a8c4b",
+    "blockTimesPath": "data/oracle/searcher-public-gated-v2-block-times-freeze.sqlite",
+    "blockTimesSha256": "ed3ed147724fe35f101d26eb3543bf905c56e2a7f1e388611ce8e8765227cd05",
+    "blockTimesMaximumBlock": 7872797,
+    "pricingPath": "data/oracle/searcher-public-gated-v2-pricing-freeze.sqlite",
+    "pricingSha256": "26ec3265488e54f5be08816bf96c075b5c6d6926de030492c920623d6a98149b",
+    "pricingMaximumBlock": 9142285
+  },
+  "executionVariants": [
+    {
+      "id": "delayed_primary",
+      "entryBlockOffsetFromCausalCutoff": 1,
+      "entryForkBlock": "decision_block",
+      "exitForkBlock": "decision_block_plus_100",
+      "promotionEligible": true
+    },
+    {
+      "id": "immediate_diagnostic",
+      "entryBlockOffsetFromCausalCutoff": 0,
+      "entryForkBlock": "decision_block_minus_1",
+      "exitForkBlock": "decision_block_plus_100",
+      "promotionEligible": false
+    }
+  ],
+  "fixedReplayPolicy": {
+    "notionalUsdE8": "2500000000",
+    "sizingPriceBlock": "causal_cutoff_decision_block_minus_1_for_both_variants",
+    "maximumHistoricalPriceAgeSeconds": 21600,
+    "historicalBaseFeeMultiplierBps": 20000,
+    "bootstrapIterations": 10000,
+    "marketOrExecutionFailureAccounting": "total_loss",
+    "infrastructureOrMeasurementFailureAccounting": "exclude_entire_matched_pair"
+  },
+  "implementation": {
+    "selector": {
+      "path": "src/research/select-searcher-strict-gated-replay.ts",
+      "sha256": "cd16b55bca1c6e5423024937ba237464c5d94637aa9cb17c663f2dcaab3e254f"
+    },
+    "oracleAdapter": {
+      "path": "src/research/build-searcher-strict-gated-oracle-cases.ts",
+      "sha256": "1983eff231c0830cf6f9a9ec58006088c8a49f2905fd3e09065c76e93fc03aa4"
+    },
+    "entryRunner": {
+      "path": "src/oracle/run.ts",
+      "sha256": "2ca525726ad529696c60ed12c45749bf990a9539e11fb2299b35138f9ba2a1c7"
+    },
+    "roundTrip": {
+      "path": "src/oracle/roundtrip.ts",
+      "sha256": "c06f28edd005c1acabbee804ed286837231ddbff2b5229ce0f798de4fd890ecb"
+    },
+    "exitBuilder": {
+      "path": "src/research/build-searcher-oracle-exits.ts",
+      "sha256": "b703f35044472989fb03feed226f12c01b51e79ceceeb64f56a26203df36deb8"
+    },
+    "exitTimestampIndexer": {
+      "path": "src/research/index-searcher-exit-timestamps.ts",
+      "sha256": "a268dbad8efce5b4eeb133af75c3b10b9d131a7e0c0c33d4ce8414c2468b6b29"
+    },
+    "exitRunner": {
+      "path": "src/oracle/run-exits.ts",
+      "sha256": "88c2f2455596725bcf987609578e04ced89e4fe98564c0a73c99cd32f18c76ac"
+    },
+    "exitExecution": {
+      "path": "src/oracle/exit.ts",
+      "sha256": "82cbf90d58118b65c1269a3bfcce9979ab9fae4eeeeae0f090e4b44fe8f6386d"
+    },
+    "blockFeeIndexer": {
+      "path": "src/oracle/index-block-fees.ts",
+      "sha256": "21cbc7af8d674d5ed69004c26eae048682633fde64ce538e74003f546047d584"
+    },
+    "evaluator": {
+      "path": "src/research/evaluate-searcher-oracle-replay.ts",
+      "sha256": "6cce9113e9426c51a1bce3d184a6ef82eabcb2d63dc50ec5ce178d9450645e2b"
+    }
+  },
+  "expectedOutputs": {
+    "delayedPrefix": "data/oracle/searcher-public-gated-v2-delayed",
+    "immediatePrefix": "data/oracle/searcher-public-gated-v2-immediate",
+    "requireSeparateEntryExitFeeAndEvaluationArtifacts": true,
+    "forbidCrossVariantResultReuse": true
+  },
+  "promotionRule": "Only the delayed_primary variant may promote, and only if every criterion in the v2 preregistration passes. The immediate variant is timing diagnosis only."
+}

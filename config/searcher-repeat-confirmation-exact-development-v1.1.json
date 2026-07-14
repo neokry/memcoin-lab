@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784029278107,
+  "status": "frozen_after_entry_measurement_semantics_audit_before_any_b150_exit_or_strategy_return_query",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "parentFreeze": {
+    "path": "config/searcher-repeat-confirmation-exact-development-v1.json",
+    "sha256": "10ecc91def59b4409a8442990ca35f425c9fc8ad8a6fff381b23d03d34045bc2"
+  },
+  "entryEvidence": {
+    "path": "data/oracle/searcher-repeat-confirmation-development-v1-entry-report.json",
+    "sha256": "8e9b4deab19dd13365de1487052b4204da4ab68a855b3a509cfa6dc84151ea90",
+    "summary": {
+      "complete": 61,
+      "sell_reverted": 1,
+      "allOtherStatuses": 0
+    },
+    "auditedCase": "repeat-confirmation-67c4bb6ff8a48eafcb0c-control",
+    "auditedFacts": "The fixed WETH funding, quote approval, buy, token receipt, and token approval all succeeded. Only the optional same-block diagnostic sell reverted. The exact positive token acquisition is therefore available for the independently frozen delayed exit."
+  },
+  "correction": {
+    "scope": "entry-to-exit evidence plumbing and evaluator status interpretation only",
+    "caseSelectionChanged": false,
+    "entryTimingChanged": false,
+    "exitTimingChanged": false,
+    "notionalChanged": false,
+    "gasModelChanged": false,
+    "rule": "A result with an exact positive quote spend and token receipt after a successful buy remains an executable entry when only the runner's post-buy immediate diagnostic approval or sell stage fails. Build the frozen delayed exit from that exact token amount and evaluate the delayed exit result. A pre-acquisition market failure remains a total loss.",
+    "rationale": "The immediate round-trip sell is a diagnostic and is not the frozen strategy exit. Treating its failure as a failed entry would erase an observed token acquisition and never test the preregistered b150 action.",
+    "antiCherryPick": "This rule applies symmetrically to every selected and control case with token_approval_failed, sell_reverted, or zero_sell_output status and exact positive quoteSpentRaw and tokenReceivedRaw values."
+  },
+  "implementation": {
+    "exitBuilderPath": "src/research/build-searcher-oracle-exits.ts",
+    "exitBuilderSha256": "21b720e819a9e2d3d1c0d0f50f286bbf073b6ecee5935108771c3bc39b428670",
+    "evaluatorPath": "src/research/evaluate-searcher-quote-replay.ts",
+    "evaluatorSha256": "a9ccdd5f8b029c0dd58284cda553091cd86b389ee5d37195397d60b519c74bc9",
+    "exitBuilderTestSha256": "5009670ae0168f28ca3852c02dd7dbfffacd5c1e6539b27a2b3c91189041b7ac",
+    "evaluatorTestSha256": "a37e1128074d63b24b92a1752562a399661d76041618768d98c727b8aad9d1ce",
+    "focusedAssertionsPassed": 36
+  },
+  "outcomeBoundaryAtFreeze": {
+    "entryExecutionEvidenceQueried": true,
+    "b150ExitStateQueried": false,
+    "b150StrategyReturnsComputed": false,
+    "laterDisjointPeriodQueried": false
+  }
+}

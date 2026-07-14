@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784049690792,
+  "status": "frozen_after_complete_heldout_exits_before_return_evaluation",
+  "evaluatorSourcePath": "src/research/evaluate-directional-regime-heldout.ts",
+  "evaluatorSourceSha256": "afcd334a7266e49f295a86fe84495ab4a9d869e2676089b0f0382008674c019b",
+  "expectedPairs": 43,
+  "expectedEligibleSignals": 43,
+  "expectedEligibleControls": 42,
+  "hashes": {
+    "entryManifestSha256": "ff215989fe4adaaf791837a54a8c81c115c106affdb1085c241a22e2b0339c0c",
+    "entryResultSha256": "a6d3025671424433d045866540faa285266d2d6affec6ccd1e3667407485c4da",
+    "attributionSha256": "d20f15e193a3d88c847c90e24e32bd66c327648e6857e5fa46aca82420e7b22f",
+    "eligibilitySha256": "8779ac1abee1233ada10d271740baa6c13a34da46616cde9b334ab261a553bc6",
+    "exitManifestSha256": "0b83a7b3caee40ae226c3b933ab07d6b204a49711da5552e3bd80ad6cc8fe082",
+    "exitResultSha256": "5734a5bbe83b110bb0f82f42c26fd2022200260783f07fb7d892e3134aee304b",
+    "blockFeeIndexSha256": "a09c6ddaac66b2e243d3e66650345fa25a74e97ff2542d1e4833a72dd27d91fd",
+    "heldoutPolicySha256": "5dfd5a51d8559ea35b7ffbdacb924d0dd101e36bbb76aa928e87190c0455582f",
+    "exactPolicySha256": "f0fafc110350d3fc8b0ee65adda4ef791a4a041996a91e8c699e5c627f05394d"
+  },
+  "heldoutAggregateReturnReadBeforeFreeze": false,
+  "reportPolicy": "aggregate_only_no_per_case_returns",
+  "syntheticTestsPassed": 4
+}

@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784041815000,
+  "status": "preregistered_before_directional_market_regime_feature_report_completion_or_inspection",
+  "researchOnly": true,
+  "safetyBoundary": "Read-only historical research and isolated fork simulation only. No wallet connections, private keys, signing, order construction, transaction broadcasting, automated trading, or live execution.",
+  "featureFoundation": {
+    "configurationPath": "config/directional-market-regime-features-v1.json",
+    "configurationSha256": "a7ef3e9cc27db35efc8580155ca6e66580e84a6288c8ceec8ef23ddde1ccd027",
+    "builderSourcePath": "src/research/build-directional-market-regimes.ts",
+    "builderSourceSha256": "a6abd25b0dae8f0ab8797bf66c83e31934e4c0f32142f7015e326a6b5f408c06",
+    "activityDatabaseSha256": "46f1d1828f802dc7290382a46e36b7137a3be3e78446e847c9708459284ab113"
+  },
+  "chronology": {
+    "developmentStartBlock": 6249292,
+    "developmentEndBlock": 7007392,
+    "heldOutEmbargoBlocks": 500,
+    "firstHeldOutDecisionBlock": 7007893,
+    "lastAvailableDecisionBlock": 7354492,
+    "forbidHeldOutFeatureFeasibilityInspection": true,
+    "forbidAnyOutcomeOrReturnInput": true
+  },
+  "casePolicy": {
+    "signalMemberRank": 1,
+    "sameEpochControlRank": 2,
+    "minimumDecisionSpacingBlocks": 500,
+    "permanentTokenReuseBan": true,
+    "maximumDevelopmentSignals": 150,
+    "minimumDevelopmentSignalsForEligibility": 75,
+    "maximumSignalsPerEpoch": 1,
+    "selectionRule": "Evaluate profiles in listed strict-to-broad order on development features only and freeze the first profile yielding at least 75 unique signals after spacing and token-reuse rules. Stop after the first 150 chronological signals. If no profile qualifies, do not run exact replay.",
+    "controlRule": "Use the original rank-two token in the same fixed epoch. Skip the whole epoch if either token was previously used; do not fall through to a lower rank.",
+    "forbidThresholdInterpolation": true,
+    "forbidRankFallthrough": true
+  },
+  "profiles": [
+    {
+      "id": "strict",
+      "minimumLeaderBuyFlowRaw": "100000000000000000",
+      "minimumLeaderMarketBuyShareBps": 3000,
+      "minimumLeaderToSecondBuyFlowBps": 20000,
+      "minimumMarketBuyShareBps": 6500,
+      "minimumLeaderPersistenceEpochs": 3,
+      "minimumShortBuyShareBps": 7500,
+      "minimumShortSwaps": 20,
+      "minimumShortRecipients": 10,
+      "maximumRecencyBlocks": 2,
+      "minimumBuyRateAccelerationBps": 15000,
+      "allowZeroBaselineBuyFlow": true
+    },
+    {
+      "id": "balanced",
+      "minimumLeaderBuyFlowRaw": "50000000000000000",
+      "minimumLeaderMarketBuyShareBps": 2500,
+      "minimumLeaderToSecondBuyFlowBps": 15000,
+      "minimumMarketBuyShareBps": 6000,
+      "minimumLeaderPersistenceEpochs": 2,
+      "minimumShortBuyShareBps": 7000,
+      "minimumShortSwaps": 15,
+      "minimumShortRecipients": 8,
+      "maximumRecencyBlocks": 3,
+      "minimumBuyRateAccelerationBps": 12500,
+      "allowZeroBaselineBuyFlow": true
+    },
+    {
+      "id": "broad",
+      "minimumLeaderBuyFlowRaw": "25000000000000000",
+      "minimumLeaderMarketBuyShareBps": 2000,
+      "minimumLeaderToSecondBuyFlowBps": 12500,
+      "minimumMarketBuyShareBps": 5500,
+      "minimumLeaderPersistenceEpochs": 2,
+      "minimumShortBuyShareBps": 6500,
+      "minimumShortSwaps": 10,
+      "minimumShortRecipients": 5,
+      "maximumRecencyBlocks": 3,
+      "minimumBuyRateAccelerationBps": 11000,
+      "allowZeroBaselineBuyFlow": true
+    }
+  ],
+  "interpretation": {
+    "hypothesis": "A fresh-launch directional opportunity exists only when one token becomes a persistent and accelerating concentration of real WETH buy flow inside an otherwise buy-dominant launch market.",
+    "absoluteAbstention": "No profile passing means no signal. Relative rank alone never forces an entry.",
+    "flowQualityCaveat": "Routing-recipient breadth and buy-sell imbalance are public proxies, not proof of independent demand or absence of wash flow.",
+    "liquidityBoundary": "No volume threshold establishes depth or sellability. Exact fixed-notional entry, immediate round trip, exit, and risk evidence remain mandatory downstream vetoes."
+  }
+}

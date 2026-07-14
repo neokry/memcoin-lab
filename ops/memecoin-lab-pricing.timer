@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Robinhood Chain historical ETH/USD rounds
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+Persistent=true
+Unit=memecoin-lab-pricing.service
+
+[Install]
+WantedBy=timers.target

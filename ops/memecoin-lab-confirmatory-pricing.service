@@ -1,0 +1,22 @@
+[Unit]
+Description=Refresh confirmatory ETH/USD decision-time rounds
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/openclaw/Code/memecoin-lab
+ExecStart=/usr/bin/node /home/openclaw/Code/memecoin-lab/dist/src/pricing/main.js
+Environment=PRICING_DB_PATH=data/research/pricing.sqlite
+Environment=PRICING_CHUNK_SIZE=50000
+Environment=PRICING_CONFIRMATION_BLOCKS=20
+Environment=PRICING_RETRY_ATTEMPTS=5
+Environment=PRICING_RETRY_BASE_DELAY_MS=500
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/openclaw/Code/memecoin-lab/data
+RestrictSUIDSGID=true
+LockPersonality=true

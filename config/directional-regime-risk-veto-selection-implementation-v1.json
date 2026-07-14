@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784047003688,
+  "status": "frozen_before_real_feature_outcome_selection",
+  "protocolPath": "config/directional-regime-risk-veto-study-v1.json",
+  "protocolSha256": "969256d6ec371fa379001541f8ce598571445fecd8c292c976ec80ab8fd51b61",
+  "selectorSourcePath": "src/research/select-directional-regime-risk-veto.ts",
+  "selectorSourceSha256": "a0e07d16751f57f581ae6680e38f40cd09092d2c439fe767189f499a39b7b397",
+  "realPerCaseFeatureOutcomeSelectionRunBeforeFreeze": false,
+  "syntheticTestsPassed": 4
+}

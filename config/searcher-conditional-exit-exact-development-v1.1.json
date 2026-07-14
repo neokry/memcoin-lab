@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784030895000,
+  "status": "frozen_after_strict_equivalence_seeding_before_any_new_dynamic_exit_query",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "parentFreeze": {
+    "path": "config/searcher-conditional-exit-exact-development-v1.json",
+    "sha256": "be17ba4d226f7f7d275ea81e4509ebbe84074bf4f21acffc24fd5e30857f2c38"
+  },
+  "seedReport": {
+    "path": "data/oracle/searcher-conditional-exit-development-v1-report.json",
+    "sha256": "8fdea9b34cd9290122bd6f9823f6d0409f228d76ab090ad75eb42f261902205e",
+    "strictlyEquivalentCompleteCasesSeeded": 21,
+    "strictlyEquivalentNoncompleteCasesNotSeeded": 1,
+    "remainingCasesForExactReplay": 215
+  },
+  "correction": {
+    "policyOrCaseInputChanged": false,
+    "reason": "The frozen manifest contains 22 strict b150 input equivalents, but the conservative seeder imports complete results only. The prior b150 sell-revert result is deliberately not copied and will be independently replayed with its byte-identical input.",
+    "newDynamicExitStateQueried": false,
+    "conditionalPolicyReturnsComputed": false,
+    "laterDisjointPeriodQueried": false
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1784030490612,
+  "status": "frozen_before_any_conditional_exit_manifest_materialization_or_dynamic_exit_query",
+  "researchOnly": true,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "safetyBoundary": "Read-only public state and isolated historical forks only. No wallet connections, private keys, signing, order construction, transaction broadcasting, automated trading, or live execution.",
+  "hypothesis": "The actor's inventory continuation is better approximated by public attention-state persistence than by a universal hold. Exit when the established-attention state breaks persistently or when no new state-changing gate-passing activity impulse arrives before expiry.",
+  "sources": {
+    "parentDevelopmentAudit": {
+      "path": "config/searcher-repeat-confirmation-exact-development-v1.3.json",
+      "sha256": "a705c9179c2c2956c5cb96c2db29ecd93026942d684ec6b81e96d84759e05445"
+    },
+    "publicTrajectories": {
+      "path": "data/research/searcher-repeat-confirmation-trajectories-development-v1.json",
+      "sha256": "cc9f4497e74ae066cfed51c951b1c2ae95858148a3eb397395107ee0e168355a",
+      "caseCount": 62,
+      "observationCount": 1922
+    },
+    "entryManifest": {
+      "path": "data/oracle/searcher-repeat-confirmation-development-v1-entry.json",
+      "sha256": "85609f246af41ed61a4c4c78afc5f6201040ddf1478f40dea9a3243fd1873b31"
+    },
+    "entryAttribution": {
+      "path": "data/oracle/searcher-repeat-confirmation-development-v1-attribution.json",
+      "sha256": "f02cc437bf3bb6ffd9e955a1c26bf899e7e49e3b017b3eaef53dd969d444e500"
+    },
+    "entryReport": {
+      "path": "data/oracle/searcher-repeat-confirmation-development-v1-entry-report.json",
+      "sha256": "8e9b4deab19dd13365de1487052b4204da4ab68a855b3a509cfa6dc84151ea90"
+    }
+  },
+  "trajectoryContract": {
+    "observationCadenceBlocks": 10,
+    "trailingFeatureWindowBlocks": 600,
+    "maximumOffsetBlocks": 300,
+    "featureCutoff": "observation_block_minus_1",
+    "attentionGate": {
+      "poolAgeBlocksMinimum": 102,
+      "recencyBlocksMaximum": 3,
+      "priorSwapsMinimum": 10,
+      "distinctPriorRecipientsMinimum": 9,
+      "buyShareBpsMinimum": 6703
+    },
+    "activityImpulse": "the current ten-block interval contains at least one swap and the pool passes every attention gate at the observation",
+    "unchangedPollingMayResetExpiry": false
+  },
+  "policies": [
+    {
+      "key": "gate_break_2_min20_cap150",
+      "kind": "consecutive_gate_failure",
+      "minimumHoldBlocks": 20,
+      "requiredConsecutiveFailures": 2,
+      "maximumHoldBlocks": 150
+    },
+    {
+      "key": "gate_break_3_min30_cap150",
+      "kind": "consecutive_gate_failure",
+      "minimumHoldBlocks": 30,
+      "requiredConsecutiveFailures": 3,
+      "maximumHoldBlocks": 150
+    },
+    {
+      "key": "activity_expiry_50_cap300",
+      "kind": "state_changing_activity_expiry",
+      "expiryBlocks": 50,
+      "maximumHoldBlocks": 300
+    },
+    {
+      "key": "activity_expiry_100_cap300",
+      "kind": "state_changing_activity_expiry",
+      "expiryBlocks": 100,
+      "maximumHoldBlocks": 300
+    }
+  ],
+  "counterfactualContract": {
+    "selectedExitTiming": "derive each policy's exit offset from the selected token public trajectory only",
+    "controlExitTiming": "apply the selected token's exact pair-relative exit offset to its contemporaneous control",
+    "reason": "hold timing must be identical within a pair so selected-minus-control isolates pool selection rather than mixing pool selection with two different exit policies"
+  },
+  "executionReplay": {
+    "fixedQuoteNotionalRaw": "14000000000000000",
+    "quoteAsset": "canonical_WETH",
+    "tokenAmount": "exact corresponding frozen entry tokenReceivedRaw",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "marketOrExecutionFailureAccounting": "zero proceeds plus attempted gas",
+    "infrastructureOrMeasurementFailureAccounting": "exclude the whole matched pair for that policy pending input-identical retry"
+  },
+  "developmentSelection": {
+    "candidatePolicyCount": 4,
+    "chronology": "report pooled, earliest 15 pairs, and latest 16 pairs",
+    "absoluteRequirements": "selected after-gas mean, median, leave-best-five mean, and connected-cluster bootstrap lower bound are all positive pooled; selected mean and median are positive in both chronological halves",
+    "relativeRequirements": "selected-minus-control after-gas mean, median, leave-best-five mean, and connected-cluster bootstrap lower bound are all positive pooled",
+    "multiplePolicyRule": "report all four policies; choose at most one only if it passes every absolute and relative requirement without post-result threshold edits",
+    "laterDataPolicy": "do not query later disjoint tokens unless one policy passes; freeze the chosen policy unchanged before any later trajectory or return query"
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "schemaVersion": 1,
+  "chainId": 46630,
+  "generatedAt": 1784035818781,
+  "developmentOnly": true,
+  "promotionEligible": false,
+  "purpose": "Preregister exact fixed-notional development replay for actor-free public-flow pyramiding before any additional-entry outcomes are queried.",
+  "sources": {
+    "trajectory": {
+      "path": "/mnt/t7/Code/robinhood-memecoin-lab/data/research/searcher-repeat-confirmation-trajectories-development-v1.json",
+      "sha256": "cc9f4497e74ae066cfed51c951b1c2ae95858148a3eb397395107ee0e168355a"
+    },
+    "stagedPlan": {
+      "path": "/mnt/t7/Code/robinhood-memecoin-lab/data/research/searcher-staged-entry-development-v1.json",
+      "sha256": "b9ec758e2af85e934ec79131d164c0660c797b70101a3e5dce13f01d950b8d3f"
+    },
+    "baseEntryManifest": {
+      "path": "/mnt/t7/Code/robinhood-memecoin-lab/data/oracle/searcher-repeat-confirmation-development-v1-entry.json",
+      "sha256": "85609f246af41ed61a4c4c78afc5f6201040ddf1478f40dea9a3243fd1873b31"
+    },
+    "baseEntryReport": {
+      "path": "/mnt/t7/Code/robinhood-memecoin-lab/data/oracle/searcher-repeat-confirmation-development-v1-entry-report.json",
+      "sha256": "8e9b4deab19dd13365de1487052b4204da4ab68a855b3a509cfa6dc84151ea90"
+    },
+    "addEntryManifest": {
+      "path": "/mnt/t7/Code/robinhood-memecoin-lab/data/oracle/searcher-staged-entry-development-v1-adds.json",
+      "sha256": "f92475db2a439d692e6912e2d6a70d49b90444e6386d5d1334f02f05ca4a65d5",
+      "cases": 181
+    },
+    "addAttribution": {
+      "path": "/mnt/t7/Code/robinhood-memecoin-lab/data/oracle/searcher-staged-entry-development-v1-add-attribution.json",
+      "sha256": "68b209200d1b45dbf14f23c47271454a89fad67e6a7df969d9faada51f44bfa2",
+      "policyAssignments": 190
+    }
+  },
+  "implementation": {
+    "planBuilderPath": "src/research/build-searcher-staged-entry-development.ts",
+    "planBuilderSha256": "8b9ca993ef5b8a7dfc5ad558a7242a2f2475fd7b0c2ec1085877c09832f691be",
+    "oracleAdapterPath": "src/research/build-searcher-staged-entry-oracle-cases.ts",
+    "oracleAdapterSha256": "4d8d2abb5dea74c1bc27908e8cfb22fc8b1095b39f7854ca82ae4d8ee16041d0",
+    "focusedTests": {
+      "planBuilderSha256": "844429eec3d4ff87a3e6ff126252eb1b43cbe9eab229a8364f324eb9887e35fa",
+      "oracleAdapterSha256": "26ec0184d24927930b05558005961a7e0802f65739cff112fc4960ca3569e107",
+      "passing": 14
+    }
+  },
+  "cohort": {
+    "pairs": 31,
+    "casesPerPolicy": 62,
+    "roles": [
+      "selected",
+      "control"
+    ],
+    "policies": [
+      "public-pyramid-1b",
+      "public-pyramid-10b"
+    ],
+    "laterTokenRunway": "untouched",
+    "tokenReuse": "forbidden by the consumed repeat-confirmation cohort"
+  },
+  "causalPolicy": {
+    "identityInputs": "none",
+    "resultInputs": "none",
+    "featureCutoff": "decision_block_minus_1",
+    "executionBlock": "decision_block_plus_1",
+    "initialEntry": "existing fifth public leader confirmation",
+    "addRule": {
+      "minimumIntervalSwaps": 1,
+      "strictNetBuyFlow": true,
+      "lastSwapMustBeBuy": true,
+      "minimumDistinctRecipients": 1,
+      "minimumPriceBpsVsEntry": 10500,
+      "minimumPriceBpsVsPreviousAdd": 10100,
+      "maximumAdds": 4
+    },
+    "fixedQuoteNotionalRawPerTranche": "14000000000000000",
+    "maximumReservedCapitalRawPerCase": "70000000000000000",
+    "exitTiming": "150 blocks after the last planned add execution, or 150 blocks after initial entry when no add is planned"
+  },
+  "exactReplay": {
+    "environment": "isolated historical Anvil fork only",
+    "networkActions": "no private keys, signing, public transaction construction, broadcasting, or live trading",
+    "additionalEntries": "one isolated canonical-state fork per unique base case and execution block",
+    "duplicatePolicyAssignments": "share one immutable exact measurement",
+    "initialAcquisition": "reuse the already completed bound base entry report",
+    "successfulAcquisition": "a positive tokenReceivedRaw after a successful buy is retained even if the optional diagnostic sell subsequently fails",
+    "plannedAddFailure": "unspent tranche remains idle reserved capital; attempted approval and buy gas are charged when present",
+    "infrastructureOrMeasurementFailure": "unresolved and rerun; never silently excluded",
+    "exitAmount": "sum successful initial and additional token acquisitions for the plan",
+    "finalExitFailure": "zero token proceeds plus attempted approval and sell gas",
+    "historicalBaseFeeMultiplierBps": 20000,
+    "ignoredDiagnosticTransactions": "immediate diagnostic sells are not strategy transactions and their gas is excluded"
+  },
+  "evaluation": {
+    "returnDenominator": "the full 0.07 WETH reserved capital for every case, including idle untriggered or failed add tranches",
+    "terminalValue": "idle reserved WETH plus exact final WETH proceeds minus all strategy gas",
+    "pairing": "selected and contemporaneous control are evaluated under the same policy, each using only its own public state",
+    "chronology": "report pooled, earliest 15 pairs, and latest 16 pairs without reordering",
+    "uncertainty": "pair-clustered deterministic bootstrap with a two-sided 95 percent interval",
+    "tailStress": "remove the five highest selected case profits and the five highest matched deltas separately",
+    "developmentPassRequirements": {
+      "selectedCapitalReturnBps": "greater than 0",
+      "selectedMedianReturnBps": "greater than 0",
+      "selectedClustered95LowerBps": "greater than 0",
+      "selectedLeaveBestFiveCapitalReturnBps": "greater than 0",
+      "matchedMeanDeltaBps": "greater than 0",
+      "matchedMedianDeltaBps": "greater than 0",
+      "matchedClustered95LowerBps": "greater than 0",
+      "matchedLeaveBestFiveDeltaBps": "greater than 0",
+      "earlyAndLateSelectedCapitalReturnBps": "both greater than 0",
+      "earlyAndLateSelectedMedianReturnBps": "both greater than 0"
+    },
+    "policySelection": "a policy may advance only if it independently satisfies every development requirement; no pooled best-of-policy statistic",
+    "holdoutAccess": "forbidden until a passing policy also survives the preregistered cumulative-own-impact stress"
+  },
+  "knownApproximation": {
+    "issue": "isolated per-tranche forks include each tranche's exact price impact but do not carry hypothetical prior strategy inventory impact into later canonical states",
+    "requiredStressBeforePromotion": "replay cumulative prior notional ahead of each later tranche at the later canonical state and require the same directional conclusion under conservative proceeds and gas accounting"
+  }
+}
