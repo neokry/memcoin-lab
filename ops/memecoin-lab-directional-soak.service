@@ -1,0 +1,24 @@
+[Unit]
+Description=Read-only primary feed with continuous secondary witness directional soak
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/mnt/t7/Code/robinhood-memecoin-lab
+ExecStart=/usr/local/bin/node dist/src/research/directional-soak.js
+Environment=DIRECTIONAL_SOAK_STATE_PATH=data/research/directional-soak-v1/state.json
+Environment=DIRECTIONAL_SOAK_TELEMETRY_PATH=data/research/directional-soak-v1/state.sqlite
+Environment=DIRECTIONAL_SOAK_POOL_SEED_PATH=data/history/full/pools.json
+Restart=on-failure
+RestartSec=30
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/mnt/t7/Code/robinhood-memecoin-lab/data/research/directional-soak-v1
+
+[Install]
+WantedBy=default.target

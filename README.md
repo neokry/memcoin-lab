@@ -30,6 +30,14 @@ model. It is not proof of production profitability. Live observation latency,
 candidate completeness, routing, concurrent exposure, operational failures, and
 future-regime persistence remain unvalidated.
 
+The pre-chain robustness gates subsequently passed: exact entries delayed by 5,
+10, and 25 blocks remained positive; the frozen small-notional/cost gates
+passed; all 22 adversarial Anvil scenarios passed; and all 9 historical
+streaming fault scenarios passed. A strictly read-only two-RPC canonical-Swap
+observer soak started on 2026-07-14. These are infrastructure and robustness
+results, not a new profitability test. See
+[`docs/research/directional-prechain-offline-results-2026-07-14.md`](docs/research/directional-prechain-offline-results-2026-07-14.md).
+
 The canonical narrative and methodology are in
 [`docs/research/directional-strategy-validation-2026-07-14.md`](docs/research/directional-strategy-validation-2026-07-14.md).
 The research index distinguishes current evidence from archived experiments:
@@ -138,6 +146,7 @@ Its persistent services collect public data only:
 ```bash
 systemctl --user status memecoin-lab-collector.service
 systemctl --user status memecoin-lab-backfill.service
+systemctl --user status memecoin-lab-directional-soak.service
 journalctl --user -u memecoin-lab-collector.service -f
 ```
 
@@ -145,6 +154,49 @@ The collector stores live DEX Screener and pool-state snapshots under
 `data/live/`. That stream is useful for market observability but does not
 reproduce the validated swap-based directional rule. `SHADOW_FREEZE_PATH` is
 therefore intentionally blank in the service definition.
+
+The separate directional soak service continuously tails canonical factory and
+Swap logs from two independent RPCs. The primary feed drives fixed-schedule
+evaluation as soon as it is caught up; an independently persisted secondary
+cursor checks per-block log digests and canonical block hashes in parallel.
+The current measured assignment uses Alchemy PAYG as primary and Robinhood's
+public RPC as the secondary witness.
+Both feeds retain complete decoded event tapes. If the preferred source is
+failed, has not completed a poll for 30 seconds, or falls more than one
+100-block decision epoch behind, the caught-up standby can drive observation
+while the failed endpoint recovers. A secondary that merely crosses an epoch a
+few blocks first does not displace a healthy primary. The scheduler persists
+its last decision block and
+drains every missing 100-block epoch in chronological order; a recovered late
+candidate is recorded but never treated as executable.
+Candidate telemetry records primary detection time separately from secondary
+witness time, and a witness more than three seconds late suppresses the
+hypothetical action rather than delaying it indefinitely. The service writes
+only observer telemetry under
+`data/research/directional-soak-v1/`. Historical epochs, candidates,
+suppressions, and source transitions are appended to a WAL-mode SQLite audit
+store. The minified restart checkpoint is written in five-second batches, so
+persistence does not sit on every detection poll. Its operating boundary is
+documented in
+[`docs/research/directional-soak-operations-2026-07-14.md`](docs/research/directional-soak-operations-2026-07-14.md).
+
+The separately authorized execution smoke constructs production-shaped router
+calls only against a pinned, ephemeral Anvil fork. The transaction transport
+must be credential-free loopback HTTP, identify itself as Anvil, and report
+Robinhood Chain ID `4663`. The runner uses a disposable impersonated address,
+exact approvals, nonzero minimum outputs, fixed router and quote-token
+allowlists, and frozen value, slippage, gas-unit, gas-price, and deadline caps.
+It contains no private-key input or public-RPC transaction transport.
+
+Run the explicit local integration smoke with:
+
+```bash
+DIRECTIONAL_ANVIL_SMOKE_ACK=patrick_local_anvil_only_2026-07-15 \
+  npm run research:anvil-execution-smoke
+```
+
+The scope and interpretation are documented in
+[`docs/research/directional-anvil-execution-smoke-scope-2026-07-15.md`](docs/research/directional-anvil-execution-smoke-scope-2026-07-15.md).
 
 The resumable historical backfill writes canonical factory and activity logs to
 `data/history/full/`. Derived datasets, pricing, exact replay, and evaluation
@@ -177,10 +229,13 @@ these requirements.
 
 ## Safety Boundary
 
-The checked-in system is read-only. It may query public APIs, persist market
-data, and simulate transactions on isolated historical Anvil forks. It must not
-accept seed phrases, private keys, signer callbacks, wallet connections, order
-construction, transaction broadcasting, or automated execution.
+The checked-in live-facing services are read-only. They may query public APIs
+and persist market data. The one narrow mutation exception is the explicit
+Anvil execution smoke described above: it may construct and submit capped
+transactions only to a verified loopback Anvil process using a disposable
+impersonated identity. The repository must not accept seed phrases, user or
+production private keys, signer callbacks, wallet connections, public-RPC
+transaction submission, or automated live execution.
 
 Any future live micro-execution experiment would be a deliberate scope change
 requiring separate controls, review, and documentation. It is not implemented

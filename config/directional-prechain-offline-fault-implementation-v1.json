@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784056445070,
+  "status": "frozen_before_adversarial_anvil_or_historical_streaming_outcomes",
+  "protocol": {
+    "path": "config/directional-prechain-offline-validation-v1.json",
+    "sha256": "2ef78fb77842dcc6e09d14d3b0d59f4324efcc4bb6465ea0c82367125a9dbd99"
+  },
+  "implementation": [
+    {
+      "path": "src/research/directional-prechain-adversarial.ts",
+      "sha256": "f3262ed7494d46efeb01e36f88b51275ba6d64f6b0a7e3ea9abb631e47caebb2"
+    },
+    {
+      "path": "src/research/directional-prechain-stream.ts",
+      "sha256": "1a4def1003f6e6188ad33bd7db012940a11a05d179c5422a6f296b8ef429e075"
+    },
+    {
+      "path": "src/research/extract-directional-stream-fixture.ts",
+      "sha256": "9dcdad230665f6169c2c89af7e2a0432b729d19a74eae4ac7f0d5c3158e29a65"
+    }
+  ],
+  "tests": [
+    {
+      "path": "test/research-directional-prechain-adversarial.test.ts",
+      "sha256": "0d6f0f9203bf5edd110f6a4383625fb7b2b71704c641e50ad2cf81cce54de66b"
+    },
+    {
+      "path": "test/research-directional-prechain-stream.test.ts",
+      "sha256": "3aed369d7195bf8b09c75fa6aa4bd1b0a683b886ef0b5325516f6f9303f1458f"
+    }
+  ],
+  "historicalFixture": {
+    "path": "data/research/directional-prechain-v1/historical-stream-fixture.json",
+    "sha256": "b9652a426e6e07ccc10fdc558e20a5bb609ba333920831a2fa6d6dd8594b2c14",
+    "decisionBlocks": [7011492, 7182592, 7353392],
+    "canonicalSwapRows": 11651,
+    "activityDatabaseSha256": "46f1d1828f802dc7290382a46e36b7137a3be3e78446e847c9708459284ab113",
+    "authoritativeRegimeDatabaseSha256": "78e9cf1f6b2f82e149c7c74eb8bbe0cdc95495239acf7e083ae859430d994c5d"
+  },
+  "anvil": {
+    "binary": "/home/openclaw/.foundry/bin/anvil",
+    "version": "1.7.1",
+    "chainMode": "bare_isolated_chain",
+    "identity": "one_ephemeral_anvil_funded_test_account",
+    "revertEvidence": "generic_always_revert_runtime_only_no_router_calldata"
+  },
+  "disclosure": {
+    "implementationBuiltBeforeFreeze": true,
+    "unitOrScenarioOutcomesReadBeforeFreeze": false,
+    "adversarialReportReadBeforeFreeze": false,
+    "historicalStreamingReportReadBeforeFreeze": false,
+    "fixtureContainsPreviouslyConsumedHeldoutEpochs": true,
+    "fixtureSelectionRule": "first_middle_last_chronological_heldout_signal_epoch",
+    "tuningAfterFailureForbidden": true
+  }
+}

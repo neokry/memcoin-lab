@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "authorizedAt": 1784123577442,
+  "authorization": "Patrick explicitly authorized local-only Anvil transaction construction and execution on 2026-07-15.",
+  "status": "authorized_local_anvil_only_before_implementation",
+  "purpose": "Exercise production-shaped entry, exit, receipt, accounting, and fail-closed guards against a pinned Robinhood Chain fork without any live-chain transaction capability.",
+  "safetyBoundary": {
+    "upstreamRpc": "read-only Anvil fork source only",
+    "transactionRpc": "loopback Anvil only",
+    "identity": "fixed impersonated disposable local identity; no private key",
+    "liveChainBroadcast": false,
+    "productionSigner": false,
+    "fundedWallet": false,
+    "requiredRunAcknowledgement": "patrick_local_anvil_only_2026-07-15"
+  },
+  "allowlists": {
+    "routers": [
+      "0x89e5db8b5aa49aa85ac63f691524311aeb649eba",
+      "0xcaf681a66d020601342297493863e78c959e5cb2"
+    ],
+    "quoteTokens": [
+      "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73"
+    ],
+    "rpcHosts": ["127.0.0.1", "::1", "localhost"]
+  },
+  "limits": {
+    "maximumInputWethRaw": "3000000000000000",
+    "maximumTransactionValueWei": "3000000000000000",
+    "maximumSlippageBps": 300,
+    "maximumGasUnits": "500000",
+    "maximumGasPriceWei": "100000000000",
+    "deadlineSeconds": 60
+  },
+  "fixture": {
+    "source": "frozen_prechain_five_usd_complete_case",
+    "caseId": "prechain-size-usd-e8-500000000-directional-heldout-7011492-signal",
+    "blockNumber": 7011492,
+    "ammVersion": "v3",
+    "poolAddress": "0x913c2fe833166a8306D34016b3e977FBc6468E8C",
+    "tokenAddress": "0x5931FfECd6d606941AB8FadB220136FdE3269b9D",
+    "quoteAddress": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+    "amountInRaw": "2785337283530265",
+    "feeTier": 3000
+  },
+  "requiredScenarios": [
+    "happy_path_exact_router_buy_and_sell",
+    "non_loopback_rpc_rejected",
+    "non_anvil_client_rejected",
+    "wrong_chain_rejected",
+    "router_not_allowlisted_rejected",
+    "quote_token_not_allowlisted_rejected",
+    "value_cap_rejected",
+    "slippage_cap_rejected",
+    "gas_units_cap_rejected",
+    "gas_price_cap_rejected",
+    "mined_router_revert_preserves_fail_closed_result"
+  ],
+  "interpretation": "Passing validates local transaction mechanics and safety guards only. It does not validate live inclusion, mempool competition, MEV, realized slippage, or profitability."
+}

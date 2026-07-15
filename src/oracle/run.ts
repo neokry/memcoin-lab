@@ -40,7 +40,11 @@ export async function runOracleManifest(input: {
     sourceManifestSha256,
   });
   if (input.retrySetupFailures === true) {
-    for (const [caseId, result] of results) if (result.status === "setup_failed") results.delete(caseId);
+    for (const [caseId, result] of results) {
+      const transientDeploymentFailure = result.status === "invalid_deployment"
+        && /(?:429|Max retries|transport failed|timed out)/iu.test(result.error ?? "");
+      if (result.status === "setup_failed" || transientDeploymentFailure) results.delete(caseId);
+    }
   }
   const caseDelayMs = input.caseDelayMs ?? 0;
   if (!Number.isSafeInteger(caseDelayMs) || caseDelayMs < 0) throw new RangeError("caseDelayMs must be a nonnegative safe integer");

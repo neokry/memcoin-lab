@@ -243,6 +243,47 @@ export class RpcClient {
     ]);
   }
 
+  async getTopicLogs(filter: {
+    topic0: Hex;
+    fromBlock: number;
+    toBlock: number;
+  }): Promise<RpcLog[]> {
+    return this.request<RpcLog[]>("eth_getLogs", [
+      {
+        topics: [filter.topic0],
+        fromBlock: `0x${filter.fromBlock.toString(16)}`,
+        toBlock: `0x${filter.toBlock.toString(16)}`,
+      },
+    ]);
+  }
+
+  async getTopicSetLogs(filter: {
+    topic0s: readonly Hex[];
+    fromBlock: number;
+    toBlock: number;
+  }): Promise<RpcLog[]> {
+    if (filter.topic0s.length === 0) return [];
+    return this.request<RpcLog[]>("eth_getLogs", [
+      {
+        topics: [filter.topic0s],
+        fromBlock: `0x${filter.fromBlock.toString(16)}`,
+        toBlock: `0x${filter.toBlock.toString(16)}`,
+      },
+    ]);
+  }
+
+  async getBlockReference(blockNumber: number): Promise<{ number: number; hash: Hex; timestamp: number }> {
+    const block = await this.request<{ number: Hex; hash: Hex; timestamp: Hex }>("eth_getBlockByNumber", [
+      `0x${blockNumber.toString(16)}`,
+      false,
+    ]);
+    return {
+      number: Number.parseInt(block.number, 16),
+      hash: block.hash,
+      timestamp: Number.parseInt(block.timestamp, 16) * 1_000,
+    };
+  }
+
   async call(to: Address, data: Hex, blockNumber: number): Promise<Hex> {
     return this.request<Hex>("eth_call", [
       { to, data },

@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784057263602,
+  "protocolPath": "config/directional-prechain-offline-validation-v1.json",
+  "protocolSha256": "2ef78fb77842dcc6e09d14d3b0d59f4324efcc4bb6465ea0c82367125a9dbd99",
+  "verdict": "offline_pass_read_only_soak_started",
+  "results": [
+    {
+      "role": "exact_latency_small_notional",
+      "path": "data/research/directional-prechain-v1/exact-evaluation.json",
+      "sha256": "d356cb0049d2e7039f880f00b4e22be3dd7a054949a10a73a0961e238eab0261",
+      "verdict": "offline_exact_pass"
+    },
+    {
+      "role": "adversarial_anvil",
+      "path": "data/research/directional-prechain-v1/adversarial-anvil-report.json",
+      "sha256": "ba989324a1c28449e664c319dc8af4a9bcde63961d888272b133f11a4972668d",
+      "required": 22,
+      "passed": 22,
+      "verdict": "pass"
+    },
+    {
+      "role": "historical_streaming_faults",
+      "path": "data/research/directional-prechain-v1/historical-stream-report.json",
+      "sha256": "13380e0dc9bc8b6c1917997777641e690dcaf19a6f6b2102cb42b8876a294fa6",
+      "required": 9,
+      "passed": 9,
+      "verdict": "pass"
+    }
+  ],
+  "soak": {
+    "startedAt": 1784056957970,
+    "observationStartedAt": 1784063799826,
+    "host": "rpi",
+    "workingDirectory": "/mnt/t7/Code/robinhood-memecoin-lab",
+    "unit": "memecoin-lab-directional-soak.service",
+    "statePath": "data/research/directional-soak-v1/state.json",
+    "implementationPath": "src/research/directional-soak.ts",
+    "implementationSha256": "6080c19759d5a6bdb941b8b16608c12df48c53f84bd52e83fa470a5eb028591c",
+    "eventPruningBasis": "processed_cursor_not_moving_live_head",
+    "rpcRangeMode": "payg_100_block_sequential_per_endpoint_with_bounded_retry",
+    "servicePath": "ops/memecoin-lab-directional-soak.service",
+    "serviceSha256": "91cd15f23c78d4c18e78b9ad0b3ca42a64b0166ae2b64fc48091e930c608f8b9",
+    "mode": "read_only_two_rpc_canonical_swap_soak",
+    "minimumRuntimeHours": 48,
+    "targetRuntimeHours": 72,
+    "minimumDetectedSignalsForCandidateReconciliation": 50,
+    "profitabilityClaimAllowed": false
+  },
+  "scopeBoundary": "Offline robustness passed and the read-only soak is running. No funded wallet, user key, signer, order construction, router calldata, or live transaction broadcast was implemented or authorized."
+}

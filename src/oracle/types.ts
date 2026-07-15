@@ -45,6 +45,9 @@ export interface OracleSelectionMetadata {
   readonly samplingScore?: string;
   readonly samplingWeight?: number;
   readonly stressClass?: "extreme_upside" | "extreme_loss" | "dead_pool";
+  readonly originalCaseId?: string;
+  readonly originalDecisionBlock?: number;
+  readonly prechainScenarioId?: string;
 }
 
 export interface OracleCase {

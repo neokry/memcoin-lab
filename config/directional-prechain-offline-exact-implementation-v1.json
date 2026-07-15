@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784054730918,
+  "status": "frozen_before_prechain_exact_scenario_execution",
+  "protocolPath": "config/directional-prechain-offline-validation-v1.json",
+  "protocolSha256": "2ef78fb77842dcc6e09d14d3b0d59f4324efcc4bb6465ea0c82367125a9dbd99",
+  "implementationPath": "src/research/directional-prechain-exact.ts",
+  "implementationSha256": "1db90a5c9aa0d39d0c1845c8cf38d9f6b362dd029d13f41fb10b41d03c6dc3f5",
+  "oracleTypesPath": "src/oracle/types.ts",
+  "oracleTypesSha256": "59e689f3f8d843bab663a0d7a2e8e5587e947750879fbde6b787b026500ed657",
+  "testPath": "test/research-directional-prechain-exact.test.ts",
+  "testSha256": "1a9814dac009fbc290e5b0b9577c3ba0b44856e5aa78c14f7b42d5c66684b17f",
+  "syntheticTestsPassed": 2,
+  "scenarioCount": 7,
+  "expectedSignalsPerScenario": 43,
+  "scenarioIndexSha256": "e0133d9cda5a4821463e4ace79bb6a7d145ae9307ccde5ad989b447410ff4624",
+  "newExactScenarioOutcomeReadBeforeFreeze": false
+}

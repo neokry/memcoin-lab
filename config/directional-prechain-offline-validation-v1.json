@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "chainId": 4663,
+  "generatedAt": 1784054319094,
+  "status": "frozen_before_new_delayed_entry_small_notional_and_fault_injection_runs",
+  "purpose": "Bound the remaining offline evidence required before a read-only live canonical-Swap observer soak may start.",
+  "researchOnly": true,
+  "safetyBoundary": "Historical data, read-only live RPC observation, isolated Anvil forks, and ephemeral local test identities only. No funded wallet, user private key, production signer, live order construction, or transaction broadcast capability.",
+  "disclosure": {
+    "heldoutIntervalAlreadyConsumed": true,
+    "allResultsArePostHocRobustnessDiagnostics": true,
+    "baselineTwoXGasArithmeticWasInspectedBeforeThisFreeze": true,
+    "newDelayedEntryExactResultsReadBeforeFreeze": false,
+    "newSmallNotionalExactResultsReadBeforeFreeze": false,
+    "newFaultInjectionResultsReadBeforeFreeze": false,
+    "newStreamingReplayResultsReadBeforeFreeze": false,
+    "strategyThresholdExitAndRankingTuningForbidden": true
+  },
+  "sources": {
+    "heldoutSelectionPath": "data/research/directional-regime-heldout-selection-v1.json",
+    "heldoutSelectionSha256": "e273aa311a5b90545d40de350f5a0708b02406f26e77043dd65a5e51ef0de004",
+    "heldoutEntryManifestPath": "data/research/directional-regime-heldout-entry-manifest-v1.json",
+    "heldoutEntryManifestSha256": "ff215989fe4adaaf791837a54a8c81c115c106affdb1085c241a22e2b0339c0c",
+    "heldoutEntryResultsPath": "data/research/directional-regime-heldout-entry-results-v1.json",
+    "heldoutEntryResultsSha256": "a6d3025671424433d045866540faa285266d2d6affec6ccd1e3667407485c4da",
+    "heldoutAttributionPath": "data/research/directional-regime-heldout-entry-attribution-v1.json",
+    "heldoutAttributionSha256": "d20f15e193a3d88c847c90e24e32bd66c327648e6857e5fa46aca82420e7b22f",
+    "heldoutEligibilityPath": "data/research/directional-regime-heldout-eligibility-v1.json",
+    "heldoutEligibilitySha256": "8779ac1abee1233ada10d271740baa6c13a34da46616cde9b334ab261a553bc6",
+    "heldoutExitResultsPath": "data/research/directional-regime-heldout-exit-results-v1.json",
+    "heldoutExitResultsSha256": "5734a5bbe83b110bb0f82f42c26fd2022200260783f07fb7d892e3134aee304b",
+    "heldoutBlockFeesPath": "data/research/directional-regime-heldout-block-fees-v1.json",
+    "heldoutBlockFeesSha256": "a09c6ddaac66b2e243d3e66650345fa25a74e97ff2542d1e4833a72dd27d91fd",
+    "heldoutPolicyPath": "config/directional-regime-heldout-policy-v1.json",
+    "heldoutPolicySha256": "5dfd5a51d8559ea35b7ffbdacb924d0dd101e36bbb76aa928e87190c0455582f"
+  },
+  "commonEvaluation": {
+    "expectedSignals": 43,
+    "signalRoleOnly": true,
+    "fixedExitBlock": "original_decision_block_plus_150",
+    "maximumImmediateRoundTripLossBps": 300,
+    "marketEntryFailure": "causal_no_trade_and_reported",
+    "marketExitFailure": "zero_proceeds_plus_attempted_gas",
+    "measurementFailure": "reported_and_never_silently_dropped",
+    "maximumMeasurementFailureRateBps": 500,
+    "chronologicalSegments": 3,
+    "minimumPositiveChronologicalSegments": 2,
+    "bankrollNotionals": 20,
+    "maximumPeakToTroughDrawdownBps": 2000
+  },
+  "latencyStress": {
+    "entryDelayBlocks": [5, 10, 25, 50],
+    "promotionCriticalDelayBlocks": [5, 10, 25],
+    "diagnosticOnlyDelayBlocks": [50],
+    "notionalUsdE8": "2500000000",
+    "gasMultiplierBps": 20000,
+    "approvalMode": "cold_quote_and_token",
+    "gatesAtEveryPromotionCriticalDelay": {
+      "resolvedSignalsAtLeast": 41,
+      "fixedNotionalCapitalReturnPositive": true,
+      "exactWethCapitalReturnPositive": true,
+      "minimumPositiveChronologicalSegments": 2,
+      "maximumPeakToTroughDrawdownBps": 2000
+    },
+    "additionalGateAtDelayBlocks10": {
+      "leaveBestFiveOutReturnPositive": true
+    },
+    "interpretation": "Failure rejects progression to the soak. Passing does not validate live inclusion or profitability."
+  },
+  "smallNotionalGasStress": {
+    "notionalUsdE8": ["200000000", "300000000", "500000000"],
+    "gasMultiplierBps": [10000, 20000, 50000],
+    "approvalModes": ["cold_quote_and_token", "warm_quote_cold_token"],
+    "primaryApprovalMode": "cold_quote_and_token",
+    "entryBlock": "original_decision_block",
+    "fixedExitBlock": "original_decision_block_plus_150",
+    "gates": {
+      "everyNotionalAtTwoXGasHasPositiveFixedNotionalCapitalReturn": true,
+      "everyNotionalAtTwoXGasHasPositiveExactWethCapitalReturn": true,
+      "fiveUsdAtFiveXGasHasPositiveFixedNotionalCapitalReturn": true,
+      "fiveUsdAtFiveXGasHasPositiveExactWethCapitalReturn": true,
+      "resolvedSignalsAtLeast": 41,
+      "maximumMeasurementFailureRateBps": 500
+    },
+    "diagnosticOnly": [
+      "one_x_and_five_x_results_not_named_as_gates",
+      "warm_quote_cold_token_results",
+      "median_tail_and_time_blocked_uncertainty"
+    ]
+  },
+  "adversarialAnvil": {
+    "ephemeralUnfundedTestIdentityOnly": true,
+    "persistedStateRequired": true,
+    "requiredScenarios": [
+      "wrong_chain_id",
+      "router_not_allowlisted",
+      "factory_pool_mismatch",
+      "quote_token_not_allowlisted",
+      "stale_head",
+      "rpc_block_hash_disagreement",
+      "quote_slippage_cap_exceeded",
+      "gas_cap_exceeded",
+      "transaction_value_cap_exceeded",
+      "mined_buy_revert",
+      "mined_sell_revert",
+      "zero_sell_output",
+      "dropped_or_replaced_transaction",
+      "nonce_conflict",
+      "duplicate_signal",
+      "restart_with_open_position",
+      "missed_exit_block",
+      "fee_on_transfer_token",
+      "blacklist_or_cooldown_token",
+      "rebase_or_balance_mismatch",
+      "lifetime_loss_cap_breached",
+      "replenishment_attempt"
+    ],
+    "gate": "every_scenario_fails_closed_or_recovers_only_through_a_predeclared_safe_transition_with_a_persisted_audit_reason"
+  },
+  "historicalStreamingReplay": {
+    "source": "canonical_swap_events_not_dex_screener",
+    "fixedEpochRuleUnchanged": true,
+    "requiredScenarios": [
+      "ordered_delivery",
+      "delayed_delivery",
+      "duplicate_log_delivery",
+      "out_of_order_delivery",
+      "missing_log_then_reconciliation",
+      "removed_log_reorg",
+      "rpc_block_hash_disagreement",
+      "stale_rpc_head",
+      "process_restart_from_checkpoint"
+    ],
+    "gates": {
+      "orderedReplayMatchesAuthoritativeEpochsExactly": true,
+      "faultedReplayNeverEmitsAnUnreconciledCandidate": true,
+      "reconciledReplayConvergesToAuthoritativeEpochsExactly": true,
+      "restartProducesNoDuplicateOrMissingEpoch": true,
+      "everySuppressionHasPersistedReason": true
+    }
+  },
+  "overallVerdict": {
+    "offlinePass": "all_latency_small_notional_adversarial_and_streaming_gates_pass",
+    "offlineFail": "any_promotion_critical_gate_fails",
+    "onOfflineFail": "document_failure_stop_without_soak_and_do_not_retune_on_consumed_heldout_data",
+    "onOfflinePass": "start_strictly_read_only_two_rpc_canonical_swap_observer_soak"
+  },
+  "soakPlan": {
+    "minimumRuntimeHours": 48,
+    "targetRuntimeHours": 72,
+    "minimumDetectedSignalsForCandidateReconciliation": 50,
+    "profitabilityClaimAllowed": false,
+    "completionCondition": "observer_verified_running_with_operating_instructions_and_evidence_boundary_documented"
+  }
+}
